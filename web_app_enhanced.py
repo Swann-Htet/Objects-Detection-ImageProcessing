@@ -1,0 +1,1057 @@
+"""
+Academic Image Processing Application - Enhanced Version 2.0
+============================================================
+Student 1: AUNG MYINT MYAT - Image Enhancement (Histogram & Filtering) - ENHANCED
+Student 2: SWAN HTET - Segmentation & Edge Detection - ENHANCED  
+Student 3: ARKAR PYAE PHYO - Geometric Transformations - ENHANCED
+
+New Features:
+- Student 1: Histogram Matching, Adjustable Brightness/Contrast
+- Student 2: Edge Comparison, Region Growing, Color Segmentation, Shape-based Segmentation
+- Student 3: Parametric Transforms, Interpolation Methods, Image Registration, Distortion Correction
+"""
+
+from flask import Flask, render_template, request, jsonify
+import cv2
+import numpy as np
+from ultralytics import YOLO
+import base64
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+from scipy import ndimage
+from skimage import feature, measure
+
+app = Flask(__name__)
+
+# Rate limiting
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    default_limits=[],
+    storage_uri="memory://"
+)
+
+# Global variables
+uploaded_image = None
+processed_image = None
+reference_image = None  # For histogram matching and registration
+detector = None
+
+# Initialize YOLO
+try:
+    detector = YOLO('yolo11n.pt')
+    print("✓ YOLOv11 loaded successfully")
+except:
+    try:
+        detector = YOLO('yolov8n.pt')
+        print("✓ YOLOv8 loaded successfully")
+    except:
+        print("⚠ YOLO not available")
+
+# ============================================================================
+# ======================= STUDENT 1: AUNG MYINT MYAT =========================
+# ============================================================================
+# Image Enhancement - ENHANCED with Histogram Matching & Adjustable Controls
+# ============================================================================
+
+def mod1_hist_equalize(input_img):
+    """Histogram Equalization"""
+    if len(input_img.shape) == 3:
+        yuv = cv2.cvtColor(input_img, cv2.COLOR_BGR2YUV)
+        yuv[:,:,0] = cv2.equalizeHist(yuv[:,:,0])
+        return cv2.cvtColor(yuv, cv2.COLOR_YUV2BGR)
+    else:
+        return cv2.equalizeHist(input_img)
+
+def mod1_hist_match(input_img, reference_img):
+    """Histogram Matching - Match histogram of input to reference"""
+    if reference_img is None:
+        return input_img
+    
+    # Convert both to LAB color space
+    input_lab = cv2.cvtColor(input_img, cv2.COLOR_BGR2LAB)
+    ref_lab = cv2.cvtColor(reference_img, cv2.COLOR_BGR2LAB)
+    
+    # Match each channel
+    matched = np.zeros_like(input_lab)
+    for i in range(3):
+        matched[:,:,i] = match_histograms_channel(input_lab[:,:,i], ref_lab[:,:,i])
+    
+    # Convert back to BGR
+    return cv2.cvtColor(matched, cv2.COLOR_LAB2BGR)
+
+def match_histograms_channel(source, template):
+    """Match histogram of one channel"""
+    oldshape = source.shape
+    source = source.ravel()
+    template = template.ravel()
+    
+    # Get cumulative distribution functions
+    s_values, bin_idx, s_counts = np.unique(source, return_inverse=True, return_counts=True)
+    t_values, t_counts = np.unique(template, return_counts=True)
+    
+    s_quantiles = np.cumsum(s_counts).astype(np.float64)
+    s_quantiles /= s_quantiles[-1]
+    t_quantiles = np.cumsum(t_counts).astype(np.float64)
+    t_quantiles /= t_quantiles[-1]
+    
+    # Interpolate
+    interp_t_values = np.interp(s_quantiles, t_quantiles, t_values)
+    
+    return interp_t_values[bin_idx].reshape(oldshape)
+
+def mod1_adjust_brightness_contrast(input_img, brightness=0, contrast=0):
+    """
+    Adjust Brightness and Contrast using Gray-Level Transformations
+    brightness: -100 to 100
+    contrast: -100 to 100
+    """
+    # Convert brightness/contrast from -100,100 to appropriate ranges
+    alpha = 1.0 + (contrast / 100.0)  # Contrast: 0.0 to 2.0
+    beta = brightness * 2.55  # Brightness: -255 to 255
+    
+    # Apply transformation: g(x,y) = α * f(x,y) + β
+    adjusted = cv2.convertScaleAbs(input_img, alpha=alpha, beta=beta)
+    return adjusted
+
+def mod1_gray_level_transform(input_img, transform_type='log', gamma=1.0):
+    """
+    Gray-Level Transformations
+    - log: Logarithmic transformation
+    - gamma: Gamma/Power-law transformation
+    - negative: Image negative
+    """
+    if transform_type == 'log':
+        # Log transformation: s = c * log(1 + r)
+        c = 255 / np.log(1 + np.max(input_img))
+        log_transformed = c * np.log(1 + input_img.astype(np.float32))
+        return np.uint8(log_transformed)
+    
+    elif transform_type == 'gamma':
+        # Gamma transformation: s = c * r^gamma
+        normalized = input_img / 255.0
+        gamma_corrected = np.power(normalized, gamma)
+        return np.uint8(gamma_corrected * 255)
+    
+    elif transform_type == 'negative':
+        # Negative: s = L - 1 - r
+        return 255 - input_img
+    
+    return input_img
+
+def mod1_filter_mean(input_img, kernel_size=5):
+    """Mean (Averaging) Filter"""
+    if kernel_size % 2 == 0:
+        kernel_size += 1
+    return cv2.blur(input_img, (kernel_size, kernel_size))
+
+def mod1_filter_median(input_img, kernel_size=5):
+    """Median Filter"""
+    if kernel_size % 2 == 0:
+        kernel_size += 1
+    return cv2.medianBlur(input_img, kernel_size)
+
+def mod1_filter_laplacian(input_img, alpha=1.5):
+    """Laplacian Sharpening Filter"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    laplacian = cv2.Laplacian(gray, cv2.CV_64F)
+    laplacian = np.uint8(np.absolute(laplacian))
+    
+    if len(input_img.shape) == 3:
+        sharpened = cv2.addWeighted(input_img, 1, cv2.cvtColor(laplacian, cv2.COLOR_GRAY2BGR), alpha, 0)
+    else:
+        sharpened = cv2.addWeighted(input_img, 1, laplacian, alpha, 0)
+    return sharpened
+
+def mod1_filter_highpass(input_img, strength=1.0):
+    """High-pass Sharpening Filter"""
+    kernel = np.array([[-1,-1,-1], 
+                       [-1, 9,-1], 
+                       [-1,-1,-1]]) * strength
+    return cv2.filter2D(input_img, -1, kernel)
+
+def mod1_freq_filter(input_img, filter_type='lowpass', cutoff=30):
+    """Frequency Domain Filtering"""
+    if len(input_img.shape) == 3:
+        gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY)
+    else:
+        gray = input_img
+    
+    # FFT
+    dft = cv2.dft(np.float32(gray), flags=cv2.DFT_COMPLEX_OUTPUT)
+    dft_shift = np.fft.fftshift(dft)
+    
+    # Create mask
+    rows, cols = gray.shape
+    crow, ccol = rows // 2, cols // 2
+    mask = np.zeros((rows, cols, 2), np.uint8)
+    
+    if filter_type == 'lowpass':
+        cv2.circle(mask, (ccol, crow), cutoff, (1, 1), -1)
+    elif filter_type == 'highpass':
+        mask = np.ones((rows, cols, 2), np.uint8)
+        cv2.circle(mask, (ccol, crow), cutoff, (0, 0), -1)
+    elif filter_type == 'bandpass':
+        cv2.circle(mask, (ccol, crow), cutoff + 20, (1, 1), -1)
+        cv2.circle(mask, (ccol, crow), cutoff, (0, 0), -1)
+    
+    # Apply mask and inverse FFT
+    fshift = dft_shift * mask
+    f_ishift = np.fft.ifftshift(fshift)
+    img_back = cv2.idft(f_ishift)
+    img_back = cv2.magnitude(img_back[:,:,0], img_back[:,:,1])
+    
+    # Normalize
+    cv2.normalize(img_back, img_back, 0, 255, cv2.NORM_MINMAX)
+    result = np.uint8(img_back)
+    
+    if len(input_img.shape) == 3:
+        result = cv2.cvtColor(result, cv2.COLOR_GRAY2BGR)
+    
+    return result
+
+# ============================================================================
+# ========================== STUDENT 2: SWAN HTET ============================
+# ============================================================================
+# Segmentation & Edge Detection - ENHANCED with Comparison, Region Growing, Color Seg
+# ============================================================================
+
+def mod2_edge_sobel(input_img, threshold=50):
+    """Sobel Edge Detection"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    
+    sobelx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3)
+    sobely = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3)
+    
+    sobel = np.sqrt(sobelx**2 + sobely**2)
+    sobel = np.uint8(sobel / sobel.max() * 255)
+    
+    _, edges = cv2.threshold(sobel, threshold, 255, cv2.THRESH_BINARY)
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
+    return edges
+
+def mod2_edge_prewitt(input_img, threshold=50):
+    """Prewitt Edge Detection"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    
+    kernelx = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])
+    kernely = np.array([[-1, -1, -1], [0, 0, 0], [1, 1, 1]])
+    
+    prewittx = cv2.filter2D(gray, -1, kernelx)
+    prewitty = cv2.filter2D(gray, -1, kernely)
+    
+    prewitt = np.sqrt(prewittx**2 + prewitty**2)
+    prewitt = np.uint8(prewitt / prewitt.max() * 255)
+    
+    _, edges = cv2.threshold(prewitt, threshold, 255, cv2.THRESH_BINARY)
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
+    return edges
+
+def mod2_edge_canny(input_img, low_thresh=50, high_thresh=150):
+    """Canny Edge Detection"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    edges = cv2.Canny(gray, low_thresh, high_thresh)
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
+    return edges
+
+def mod2_edge_compare(input_img, threshold=50):
+    """
+    Compare Edge Detection Results - NEW
+    Shows Sobel, Prewitt, and Canny side-by-side in RGB channels
+    """
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    
+    # Sobel
+    sobelx = cv2.Sobel(gray, cv2.CV_64F, 1, 0, ksize=3)
+    sobely = cv2.Sobel(gray, cv2.CV_64F, 0, 1, ksize=3)
+    sobel = np.sqrt(sobelx**2 + sobely**2)
+    sobel = np.uint8(sobel / sobel.max() * 255)
+    _, sobel_thresh = cv2.threshold(sobel, threshold, 255, cv2.THRESH_BINARY)
+    
+    # Prewitt
+    kernelx = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])
+    kernely = np.array([[-1, -1, -1], [0, 0, 0], [1, 1, 1]])
+    prewittx = cv2.filter2D(gray, -1, kernelx)
+    prewitty = cv2.filter2D(gray, -1, kernely)
+    prewitt = np.sqrt(prewittx**2 + prewitty**2)
+    prewitt = np.uint8(prewitt / prewitt.max() * 255)
+    _, prewitt_thresh = cv2.threshold(prewitt, threshold, 255, cv2.THRESH_BINARY)
+    
+    # Canny
+    canny = cv2.Canny(gray, threshold, threshold * 2)
+    
+    # Combine into RGB (R=Sobel, G=Prewitt, B=Canny)
+    comparison = np.zeros((gray.shape[0], gray.shape[1], 3), dtype=np.uint8)
+    comparison[:,:,2] = sobel_thresh  # Red channel
+    comparison[:,:,1] = prewitt_thresh  # Green channel
+    comparison[:,:,0] = canny  # Blue channel
+    
+    return comparison
+
+def mod2_segment_otsu(input_img):
+    """Otsu's Thresholding"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    _, thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(thresh, cv2.COLOR_GRAY2BGR)
+    return thresh
+
+def mod2_region_growing(input_img, seed_point=None, threshold=10):
+    """
+    Region Growing Segmentation - NEW
+    Simple region growing from seed point
+    """
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    
+    # Default seed point to center if not provided
+    if seed_point is None:
+        seed_point = (gray.shape[1] // 2, gray.shape[0] // 2)
+    
+    # Initialize
+    h, w = gray.shape
+    segmented = np.zeros((h, w), dtype=np.uint8)
+    visited = np.zeros((h, w), dtype=bool)
+    
+    # Seed value
+    seed_val = gray[seed_point[1], seed_point[0]]
+    
+    # BFS-based region growing
+    from collections import deque
+    queue = deque([seed_point])
+    visited[seed_point[1], seed_point[0]] = True
+    
+    while queue and len(queue) < 100000:  # Limit iterations
+        x, y = queue.popleft()
+        
+        if abs(int(gray[y, x]) - int(seed_val)) <= threshold:
+            segmented[y, x] = 255
+            
+            # Check 4-connected neighbors
+            for dx, dy in [(-1,0), (1,0), (0,-1), (0,1)]:
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < w and 0 <= ny < h and not visited[ny, nx]:
+                    visited[ny, nx] = True
+                    queue.append((nx, ny))
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(segmented, cv2.COLOR_GRAY2BGR)
+    return segmented
+
+def mod2_color_segment_rgb(input_img, lower_bound=(0,0,100), upper_bound=(100,100,255)):
+    """
+    Color-based Segmentation in RGB - NEW
+    """
+    lower = np.array(lower_bound, dtype=np.uint8)
+    upper = np.array(upper_bound, dtype=np.uint8)
+    
+    mask = cv2.inRange(input_img, lower, upper)
+    result = cv2.bitwise_and(input_img, input_img, mask=mask)
+    
+    return result
+
+def mod2_color_segment_hsv(input_img, lower_h=0, upper_h=180):
+    """
+    Color-based Segmentation in HSV - NEW
+    """
+    hsv = cv2.cvtColor(input_img, cv2.COLOR_BGR2HSV)
+    
+    lower = np.array([lower_h, 50, 50], dtype=np.uint8)
+    upper = np.array([upper_h, 255, 255], dtype=np.uint8)
+    
+    mask = cv2.inRange(hsv, lower, upper)
+    result = cv2.bitwise_and(input_img, input_img, mask=mask)
+    
+    return result
+
+def mod2_segment_adaptive(input_img, block_size=11, c=2):
+    """Adaptive Thresholding"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    
+    if block_size % 2 == 0:
+        block_size += 1
+    
+    adaptive = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, 
+                                     cv2.THRESH_BINARY, block_size, c)
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(adaptive, cv2.COLOR_GRAY2BGR)
+    return adaptive
+
+def mod2_morph_dilate(input_img, kernel_size=5):
+    """Morphological Dilation"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    kernel = np.ones((kernel_size, kernel_size), np.uint8)
+    dilated = cv2.dilate(gray, kernel, iterations=1)
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(dilated, cv2.COLOR_GRAY2BGR)
+    return dilated
+
+def mod2_morph_erode(input_img, kernel_size=5):
+    """Morphological Erosion"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    kernel = np.ones((kernel_size, kernel_size), np.uint8)
+    eroded = cv2.erode(gray, kernel, iterations=1)
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(eroded, cv2.COLOR_GRAY2BGR)
+    return eroded
+
+def mod2_morph_open(input_img, kernel_size=5):
+    """Morphological Opening"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    kernel = np.ones((kernel_size, kernel_size), np.uint8)
+    opened = cv2.morphologyEx(gray, cv2.MORPH_OPEN, kernel)
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(opened, cv2.COLOR_GRAY2BGR)
+    return opened
+
+def mod2_morph_close(input_img, kernel_size=5):
+    """Morphological Closing"""
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    kernel = np.ones((kernel_size, kernel_size), np.uint8)
+    closed = cv2.morphologyEx(gray, cv2.MORPH_CLOSE, kernel)
+    
+    if len(input_img.shape) == 3:
+        return cv2.cvtColor(closed, cv2.COLOR_GRAY2BGR)
+    return closed
+
+def mod2_shape_segment(input_img, min_area=500):
+    """
+    Shape-based Segmentation using Morphology - NEW
+    Detects and segments objects based on shape properties
+    """
+    gray = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY) if len(input_img.shape) == 3 else input_img
+    
+    # Apply Otsu thresholding
+    _, binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    
+    # Morphological operations to clean up
+    kernel = np.ones((5,5), np.uint8)
+    binary = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
+    binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, kernel)
+    
+    # Find contours
+    contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    
+    # Create result image
+    result = input_img.copy()
+    
+    # Draw contours for shapes above minimum area
+    for cnt in contours:
+        area = cv2.contourArea(cnt)
+        if area > min_area:
+            # Get shape properties
+            perimeter = cv2.arcLength(cnt, True)
+            circularity = 4 * np.pi * area / (perimeter ** 2) if perimeter > 0 else 0
+            
+            # Color code based on circularity
+            if circularity > 0.8:
+                color = (0, 255, 0)  # Green for circles
+            elif circularity > 0.6:
+                color = (0, 255, 255)  # Yellow for ellipses
+            else:
+                color = (255, 0, 0)  # Blue for other shapes
+            
+            cv2.drawContours(result, [cnt], -1, color, 2)
+    
+    return result
+
+# ============================================================================
+# ===================== STUDENT 3: ARKAR PYAE PHYO ===========================
+# ============================================================================
+# Geometric Transformations - ENHANCED with Interpolation, Registration, Distortion
+# ============================================================================
+
+def mod3_transform_translate(input_img, tx=50, ty=30):
+    """Translate (Shift) Image"""
+    rows, cols = input_img.shape[:2]
+    M = np.float32([[1, 0, tx], [0, 1, ty]])
+    return cv2.warpAffine(input_img, M, (cols, rows))
+
+def mod3_transform_scale(input_img, scale_percent=150, interpolation='bilinear'):
+    """
+    Scale Image with Interpolation Options - ENHANCED
+    scale_percent: 0-200 (%)
+    interpolation: 'nearest', 'bilinear', 'bicubic'
+    """
+    scale = scale_percent / 100.0
+    
+    # Choose interpolation method
+    if interpolation == 'nearest':
+        interp = cv2.INTER_NEAREST
+    elif interpolation == 'bicubic':
+        interp = cv2.INTER_CUBIC
+    else:  # bilinear
+        interp = cv2.INTER_LINEAR
+    
+    return cv2.resize(input_img, None, fx=scale, fy=scale, interpolation=interp)
+
+def mod3_transform_rotate(input_img, angle=45, interpolation='bilinear'):
+    """
+    Rotate Image with Interpolation - ENHANCED
+    angle: 0-360 degrees
+    interpolation: 'nearest', 'bilinear', 'bicubic'
+    """
+    rows, cols = input_img.shape[:2]
+    center = (cols // 2, rows // 2)
+    
+    # Choose interpolation
+    if interpolation == 'nearest':
+        flags = cv2.INTER_NEAREST
+    elif interpolation == 'bicubic':
+        flags = cv2.INTER_CUBIC
+    else:
+        flags = cv2.INTER_LINEAR
+    
+    M = cv2.getRotationMatrix2D(center, angle, 1.0)
+    return cv2.warpAffine(input_img, M, (cols, rows), flags=flags)
+
+def mod3_interpolate_resize(input_img, scale=1.5, method='bilinear'):
+    """
+    Resize with Different Interpolation Methods - NEW
+    Demonstrates nearest-neighbor, bilinear, bicubic
+    """
+    if method == 'nearest':
+        interp = cv2.INTER_NEAREST
+    elif method == 'bilinear':
+        interp = cv2.INTER_LINEAR
+    elif method == 'bicubic':
+        interp = cv2.INTER_CUBIC
+    else:
+        interp = cv2.INTER_LINEAR
+    
+    return cv2.resize(input_img, None, fx=scale, fy=scale, interpolation=interp)
+
+def mod3_image_warp_forward(input_img, strength=20):
+    """
+    Forward Image Warping - NEW
+    Applies a simple wave distortion
+    """
+    rows, cols = input_img.shape[:2]
+    
+    # Create meshgrid
+    map_x = np.zeros((rows, cols), dtype=np.float32)
+    map_y = np.zeros((rows, cols), dtype=np.float32)
+    
+    for i in range(rows):
+        for j in range(cols):
+            map_x[i, j] = j + strength * np.sin(2 * np.pi * i / 128)
+            map_y[i, j] = i + strength * np.cos(2 * np.pi * j / 128)
+    
+    return cv2.remap(input_img, map_x, map_y, cv2.INTER_LINEAR)
+
+def mod3_image_warp_reverse(input_img, strength=20):
+    """
+    Reverse Image Warping - NEW
+    Inverse of forward warping
+    """
+    rows, cols = input_img.shape[:2]
+    
+    # Create meshgrid for reverse mapping
+    map_x = np.zeros((rows, cols), dtype=np.float32)
+    map_y = np.zeros((rows, cols), dtype=np.float32)
+    
+    for i in range(rows):
+        for j in range(cols):
+            map_x[i, j] = j - strength * np.sin(2 * np.pi * i / 128)
+            map_y[i, j] = i - strength * np.cos(2 * np.pi * j / 128)
+    
+    return cv2.remap(input_img, map_x, map_y, cv2.INTER_LINEAR)
+
+def mod3_radial_distortion_correction(input_img, k1=-0.2, k2=0.0):
+    """
+    Radial Distortion Correction - NEW
+    Corrects lens distortion (barrel/pincushion)
+    k1, k2: distortion coefficients
+    """
+    h, w = input_img.shape[:2]
+    
+    # Camera matrix (simplified)
+    fx = fy = w
+    cx, cy = w / 2, h / 2
+    camera_matrix = np.array([[fx, 0, cx],
+                              [0, fy, cy],
+                              [0, 0, 1]], dtype=np.float32)
+    
+    # Distortion coefficients
+    dist_coeffs = np.array([k1, k2, 0, 0, 0], dtype=np.float32)
+    
+    # Undistort
+    undistorted = cv2.undistort(input_img, camera_matrix, dist_coeffs)
+    
+    return undistorted
+
+def mod3_image_registration(input_img, reference_img):
+    """
+    Basic Image Registration using Feature Matching - NEW
+    Aligns input image to reference image
+    """
+    if reference_img is None:
+        return input_img
+    
+    try:
+        # Convert to grayscale
+        gray1 = cv2.cvtColor(input_img, cv2.COLOR_BGR2GRAY)
+        gray2 = cv2.cvtColor(reference_img, cv2.COLOR_BGR2GRAY)
+        
+        # Detect ORB features
+        orb = cv2.ORB_create(1000)
+        kp1, des1 = orb.detectAndCompute(gray1, None)
+        kp2, des2 = orb.detectAndCompute(gray2, None)
+        
+        if des1 is None or des2 is None:
+            return input_img
+        
+        # Match features
+        bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
+        matches = bf.match(des1, des2)
+        matches = sorted(matches, key=lambda x: x.distance)
+        
+        # Extract matched points
+        if len(matches) < 4:
+            return input_img
+        
+        src_pts = np.float32([kp1[m.queryIdx].pt for m in matches[:50]]).reshape(-1, 1, 2)
+        dst_pts = np.float32([kp2[m.trainIdx].pt for m in matches[:50]]).reshape(-1, 1, 2)
+        
+        # Find homography
+        M, mask = cv2.findHomography(src_pts, dst_pts, cv2.RANSAC, 5.0)
+        
+        if M is None:
+            return input_img
+        
+        # Warp image
+        h, w = reference_img.shape[:2]
+        aligned = cv2.warpPerspective(input_img, M, (w, h))
+        
+        return aligned
+    
+    except Exception as e:
+        print(f"Registration error: {e}")
+        return input_img
+
+def mod3_transform_flip(input_img, direction='horizontal'):
+    """Flip Image"""
+    if direction == 'horizontal':
+        return cv2.flip(input_img, 1)
+    elif direction == 'vertical':
+        return cv2.flip(input_img, 0)
+    else:  # both
+        return cv2.flip(input_img, -1)
+
+# ============================================================================
+# OBJECT DETECTION (YOLO)
+# ============================================================================
+
+def detect_objects(input_img, conf_threshold=0.25):
+    """Detect objects using YOLO"""
+    if detector is None:
+        return input_img, 0
+    
+    results = detector(input_img, conf=conf_threshold, verbose=False)
+    annotated = results[0].plot()
+    object_count = len(results[0].boxes)
+    
+    return annotated, object_count
+
+# ============================================================================
+# HELPER FUNCTIONS
+# ============================================================================
+
+def encode_image(img):
+    """Encode image to base64"""
+    _, buffer = cv2.imencode('.jpg', img)
+    img_str = base64.b64encode(buffer).decode('utf-8')
+    return f"data:image/jpeg;base64,{img_str}"
+
+# ============================================================================
+# FLASK ROUTES
+# ============================================================================
+
+@app.route('/')
+def index():
+    return render_template('index_academic.html')
+
+@app.route('/upload_image', methods=['POST'])
+@limiter.limit("20 per minute")
+def upload_image():
+    global uploaded_image, processed_image
+    
+    if 'image' not in request.files:
+        return jsonify({'success': False, 'error': 'No image provided'})
+    
+    file = request.files['image']
+    if file.filename == '':
+        return jsonify({'success': False, 'error': 'No file selected'})
+    
+    try:
+        file_bytes = np.frombuffer(file.read(), np.uint8)
+        uploaded_image = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+        
+        if uploaded_image is None:
+            return jsonify({'success': False, 'error': 'Invalid image file'})
+        
+        # Resize if too large
+        max_dim = 1024
+        height, width = uploaded_image.shape[:2]
+        if max(height, width) > max_dim:
+            scale = max_dim / max(height, width)
+            new_width = int(width * scale)
+            new_height = int(height * scale)
+            uploaded_image = cv2.resize(uploaded_image, (new_width, new_height))
+        
+        # Reset processed image
+        processed_image = None
+        
+        # Return original image
+        img_encoded = encode_image(uploaded_image)
+        return jsonify({
+            'success': True,
+            'original': img_encoded,
+            'processed': img_encoded
+        })
+    
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)})
+
+@app.route('/upload_reference', methods=['POST'])
+@limiter.limit("20 per minute")
+def upload_reference():
+    """Upload reference image for histogram matching or registration"""
+    global reference_image
+    
+    if 'image' not in request.files:
+        return jsonify({'success': False, 'error': 'No image provided'})
+    
+    file = request.files['image']
+    if file.filename == '':
+        return jsonify({'success': False, 'error': 'No file selected'})
+    
+    try:
+        file_bytes = np.frombuffer(file.read(), np.uint8)
+        reference_image = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+        
+        if reference_image is None:
+            return jsonify({'success': False, 'error': 'Invalid image file'})
+        
+        # Resize to match uploaded image size if needed
+        if uploaded_image is not None:
+            reference_image = cv2.resize(reference_image, 
+                                        (uploaded_image.shape[1], uploaded_image.shape[0]))
+        
+        return jsonify({'success': True, 'message': 'Reference image uploaded'})
+    
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)})
+
+@app.route('/apply_filter', methods=['POST'])
+@limiter.limit("60 per minute")
+def apply_filter():
+    global uploaded_image, processed_image, reference_image
+    
+    if uploaded_image is None:
+        return jsonify({'success': False, 'error': 'No image uploaded'})
+    
+    try:
+        data = request.json
+        filter_name = data.get('filter')
+        params = data.get('params', {})
+        
+        # Student 1 Filters - ENHANCED
+        if filter_name == 'hist_equalize':
+            processed = mod1_hist_equalize(uploaded_image)
+        elif filter_name == 'hist_match':
+            processed = mod1_hist_match(uploaded_image, reference_image)
+        elif filter_name == 'adjust_brightness_contrast':
+            processed = mod1_adjust_brightness_contrast(
+                uploaded_image,
+                params.get('brightness', 0),
+                params.get('contrast', 0)
+            )
+        elif filter_name == 'gray_transform':
+            processed = mod1_gray_level_transform(
+                uploaded_image,
+                params.get('type', 'log'),
+                params.get('gamma', 1.0)
+            )
+        elif filter_name == 'mean_filter':
+            processed = mod1_filter_mean(uploaded_image, params.get('kernel_size', 5))
+        elif filter_name == 'median_filter':
+            processed = mod1_filter_median(uploaded_image, params.get('kernel_size', 5))
+        elif filter_name == 'laplacian':
+            processed = mod1_filter_laplacian(uploaded_image, params.get('alpha', 1.5))
+        elif filter_name == 'highpass':
+            processed = mod1_filter_highpass(uploaded_image, params.get('strength', 1.0))
+        elif filter_name == 'freq_lowpass':
+            processed = mod1_freq_filter(uploaded_image, 'lowpass', params.get('cutoff', 30))
+        elif filter_name == 'freq_highpass':
+            processed = mod1_freq_filter(uploaded_image, 'highpass', params.get('cutoff', 30))
+        elif filter_name == 'freq_bandpass':
+            processed = mod1_freq_filter(uploaded_image, 'bandpass', params.get('cutoff', 30))
+        
+        # Student 2 Filters - ENHANCED
+        elif filter_name == 'sobel':
+            processed = mod2_edge_sobel(uploaded_image, params.get('threshold', 50))
+        elif filter_name == 'prewitt':
+            processed = mod2_edge_prewitt(uploaded_image, params.get('threshold', 50))
+        elif filter_name == 'canny':
+            processed = mod2_edge_canny(uploaded_image, 
+                                       params.get('low', 50), 
+                                       params.get('high', 150))
+        elif filter_name == 'edge_compare':
+            # Return three separate edge detection results for modal
+            threshold = params.get('threshold', 50)
+            sobel_result = mod2_edge_sobel(uploaded_image, threshold)
+            prewitt_result = mod2_edge_prewitt(uploaded_image, threshold)
+            canny_result = mod2_edge_canny(uploaded_image, threshold, threshold * 2)
+            
+            # Store results for later selection
+            processed_image = sobel_result  # Default to sobel
+            
+            return jsonify({
+                'success': True,
+                'compare_mode': True,
+                'sobel': encode_image(sobel_result),
+                'prewitt': encode_image(prewitt_result),
+                'canny': encode_image(canny_result)
+            })
+        elif filter_name == 'otsu':
+            processed = mod2_segment_otsu(uploaded_image)
+        elif filter_name == 'region_growing':
+            processed = mod2_region_growing(uploaded_image, 
+                                           params.get('seed', None),
+                                           params.get('threshold', 10))
+        elif filter_name == 'color_segment_rgb':
+            processed = mod2_color_segment_rgb(uploaded_image,
+                                              params.get('lower', (0,0,100)),
+                                              params.get('upper', (100,100,255)))
+        elif filter_name == 'color_segment_hsv':
+            processed = mod2_color_segment_hsv(uploaded_image,
+                                              params.get('lower_h', 0),
+                                              params.get('upper_h', 180))
+        elif filter_name == 'adaptive_thresh':
+            processed = mod2_segment_adaptive(uploaded_image, 
+                                             params.get('block_size', 11),
+                                             params.get('c', 2))
+        elif filter_name == 'dilate':
+            processed = mod2_morph_dilate(uploaded_image, params.get('kernel_size', 5))
+        elif filter_name == 'erode':
+            processed = mod2_morph_erode(uploaded_image, params.get('kernel_size', 5))
+        elif filter_name == 'open':
+            processed = mod2_morph_open(uploaded_image, params.get('kernel_size', 5))
+        elif filter_name == 'close':
+            processed = mod2_morph_close(uploaded_image, params.get('kernel_size', 5))
+        elif filter_name == 'shape_segment':
+            processed = mod2_shape_segment(uploaded_image, params.get('min_area', 500))
+        
+        # Student 3 Filters - ENHANCED
+        elif filter_name == 'translate':
+            processed = mod3_transform_translate(uploaded_image, 
+                                                params.get('tx', 50), 
+                                                params.get('ty', 50))
+        elif filter_name == 'scale':
+            processed = mod3_transform_scale(uploaded_image, 
+                                            params.get('scale', 150),
+                                            params.get('interpolation', 'bilinear'))
+        elif filter_name == 'rotate':
+            processed = mod3_transform_rotate(uploaded_image, 
+                                             params.get('angle', 45),
+                                             params.get('interpolation', 'bilinear'))
+        elif filter_name == 'interpolate':
+            processed = mod3_interpolate_resize(uploaded_image,
+                                               params.get('scale', 1.5),
+                                               params.get('method', 'bilinear'))
+        elif filter_name == 'warp_forward':
+            processed = mod3_image_warp_forward(uploaded_image, params.get('strength', 20))
+        elif filter_name == 'warp_reverse':
+            processed = mod3_image_warp_reverse(uploaded_image, params.get('strength', 20))
+        elif filter_name == 'radial_correction':
+            processed = mod3_radial_distortion_correction(uploaded_image,
+                                                         params.get('k1', -0.2),
+                                                         params.get('k2', 0.0))
+        elif filter_name == 'image_registration':
+            processed = mod3_image_registration(uploaded_image, reference_image)
+        elif filter_name == 'flip_horizontal':
+            processed = mod3_transform_flip(uploaded_image, 'horizontal')
+        elif filter_name == 'flip_vertical':
+            processed = mod3_transform_flip(uploaded_image, 'vertical')
+        elif filter_name == 'flip_both':
+            processed = mod3_transform_flip(uploaded_image, 'both')
+        else:
+            return jsonify({'success': False, 'error': 'Unknown filter'})
+        
+        # Store processed image
+        processed_image = processed.copy()
+        
+        # Return both images
+        original_encoded = encode_image(uploaded_image)
+        processed_encoded = encode_image(processed)
+        
+        return jsonify({
+            'success': True,
+            'original': original_encoded,
+            'processed': processed_encoded
+        })
+    
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return jsonify({'success': False, 'error': str(e)})
+
+@app.route('/detect_objects', methods=['POST'])
+@limiter.limit("20 per minute")
+def detect_objects_route():
+    global uploaded_image, processed_image
+    
+    try:
+        data = request.json
+        conf_threshold = data.get('confidence', 0.25)
+        
+        # Use processed image if available, otherwise use uploaded
+        if processed_image is not None:
+            img_to_detect = processed_image
+        elif uploaded_image is not None:
+            img_to_detect = uploaded_image
+        else:
+            return jsonify({'success': False, 'error': 'No image available'})
+        
+        # Run detection
+        processed, count = detect_objects(img_to_detect, conf_threshold)
+        
+        # Return results
+        original_encoded = encode_image(uploaded_image)
+        processed_encoded = encode_image(processed)
+        
+        return jsonify({
+            'success': True,
+            'original': original_encoded,
+            'processed': processed_encoded,
+            'object_count': count
+        })
+    
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)})
+
+@app.route('/select_edge_result', methods=['POST'])
+@limiter.limit("30 per minute")
+def select_edge_result():
+    """Handle user's selection of edge detection method from comparison"""
+    global uploaded_image, processed_image
+    
+    try:
+        data = request.json
+        selected_method = data.get('selected')
+        threshold = data.get('threshold', 50)
+        
+        # Apply the selected edge detection method
+        if selected_method == 'sobel':
+            processed = mod2_edge_sobel(uploaded_image, threshold)
+        elif selected_method == 'prewitt':
+            processed = mod2_edge_prewitt(uploaded_image, threshold)
+        elif selected_method == 'canny':
+            processed = mod2_edge_canny(uploaded_image, threshold, threshold * 2)
+        else:
+            return jsonify({'success': False, 'error': 'Invalid method selected'})
+        
+        # Store the selected result
+        processed_image = processed.copy()
+        
+        # Return both images
+        original_encoded = encode_image(uploaded_image)
+        processed_encoded = encode_image(processed)
+        
+        return jsonify({
+            'success': True,
+            'original': original_encoded,
+            'processed': processed_encoded
+        })
+    
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)})
+
+@app.route('/compare_detections', methods=['POST'])
+@limiter.limit("30 per minute")
+def compare_detections():
+    """Compare object detection with 3 different confidence levels"""
+    global processed_image, uploaded_image
+    
+    try:
+        data = request.json
+        confidence_levels = data.get('confidence_levels', [0.15, 0.40, 0.65])
+        
+        # Use processed image if available, otherwise use uploaded
+        if processed_image is not None:
+            img_to_detect = processed_image
+        elif uploaded_image is not None:
+            img_to_detect = uploaded_image
+        else:
+            return jsonify({'success': False, 'error': 'No image available'})
+        
+        # Run detection with 3 different confidence levels
+        low_img, low_count = detect_objects(img_to_detect, confidence_levels[0])
+        med_img, med_count = detect_objects(img_to_detect, confidence_levels[1])
+        high_img, high_count = detect_objects(img_to_detect, confidence_levels[2])
+        
+        # Encode all three results
+        low_encoded = encode_image(low_img)
+        med_encoded = encode_image(med_img)
+        high_encoded = encode_image(high_img)
+        
+        return jsonify({
+            'success': True,
+            'results': {
+                'low': {
+                    'image': low_encoded,
+                    'count': low_count,
+                    'confidence': confidence_levels[0],
+                    'details': 'Low confidence detects more objects but may include false positives.'
+                },
+                'medium': {
+                    'image': med_encoded,
+                    'count': med_count,
+                    'confidence': confidence_levels[1],
+                    'details': 'Medium confidence provides balanced results.'
+                },
+                'high': {
+                    'image': high_encoded,
+                    'count': high_count,
+                    'confidence': confidence_levels[2],
+                    'details': 'High confidence shows only highly confident detections.'
+                }
+            }
+        })
+    
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)})
+
+if __name__ == '__main__':
+    print("\n" + "="*80)
+    print("  IMAGE PROCESSING APPLICATION - ENHANCED VERSION 2.0")
+    print("="*80)
+    print("\n  Student 1: AUNG MYINT MYAT - Image Enhancement (ENHANCED)")
+    print("    ✓ Histogram Equalization & Matching")
+    print("    ✓ Adjustable Brightness/Contrast with Gray-Level Transforms")
+    print("    ✓ Spatial & Frequency Domain Filters")
+    print("\n  Student 2: SWAN HTET - Segmentation & Edge Detection (ENHANCED)")
+    print("    ✓ Edge Detector Comparison (Sobel, Prewitt, Canny)")
+    print("    ✓ Region Growing Segmentation")
+    print("    ✓ Color-based Segmentation (RGB/HSV)")
+    print("    ✓ Shape-based Morphological Segmentation")
+    print("\n  Student 3: ARKAR PYAE PHYO - Geometric Transformations (ENHANCED)")
+    print("    ✓ Parametric Scaling & Rotation (0-100 adjustable)")
+    print("    ✓ Interpolation Methods (Nearest, Bilinear, Bicubic)")
+    print("    ✓ Forward & Reverse Image Warping")
+    print("    ✓ Radial Distortion Correction")
+    print("    ✓ Image Registration with Feature Matching")
+    print("\n" + "="*80 + "\n")
+    
+    app.run(debug=False, host='0.0.0.0', port=5000)

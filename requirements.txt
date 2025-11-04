@@ -1,0 +1,27 @@
+# Image Processing and Application - Object Detection
+# Requirements file for Python dependencies
+
+# Web Framework
+Flask==3.1.2
+Werkzeug==3.0.1
+
+# Rate Limiting
+Flask-Limiter==3.5.0
+
+# Image Processing
+opencv-python==4.12.0.88
+numpy==1.26.3
+Pillow==10.2.0
+scikit-image==0.22.0
+scipy==1.11.4
+
+# Object Detection (YOLOv11)
+ultralytics==8.3.66
+torch==2.9.0
+torchvision==0.20.0
+
+# Additional Dependencies (auto-installed with above packages)
+# - matplotlib (visualization)
+# - tqdm (progress bars)
+# - pyyaml (YAML parser)
+# - requests (HTTP library)

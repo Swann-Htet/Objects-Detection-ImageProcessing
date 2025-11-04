@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision Studio - Spatial Domain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Manrope', sans-serif;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .main-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .tools-panel {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .tools-panel::-webkit-scrollbar {
+            display: none;
+        }
+        .filter-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            color: white !important;
+            border-color: transparent !important;
+            transform: scale(1.05);
+        }
+        .control-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+        .control-panel.active {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .control-panel::-webkit-scrollbar {
+            width: 4px;
+        }
+        .control-panel::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .control-panel::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+        .filter-controls {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.3s ease-in-out;
+        }
+        .filter-controls.active {
+            max-height: 100px;
+            opacity: 1;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="text-center text-white p-4 bg-white/10 backdrop-blur-lg shadow-lg">
+            <h1 class="text-3xl font-extrabold flex items-center justify-center gap-3">
+                <i class="ti ti-target"></i>
+                AI Vision Studio
+            </h1>
+            <p class="text-sm mt-1">Spatial Domain Image Processing & Object Detection</p>
+        </div>
+
+        <!-- Upload Section (Initially Shown) -->
+        <div id="uploadSection" class="content-area flex items-center justify-center p-8">
+            <div class="bg-white rounded-2xl shadow-2xl p-12 max-w-2xl w-full">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center flex items-center justify-center gap-3">
+                    <i class="ti ti-upload"></i>
+                    Upload Your Image
+                </h2>
+                <button onclick="document.getElementById('imageUpload').click()" 
+                        class="w-full p-16 border-4 border-dashed border-gray-300 rounded-2xl hover:border-purple-500 transition-all bg-gray-50 hover:bg-purple-50">
+                    <i class="ti ti-photo text-8xl text-purple-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Click to Upload Image</h3>
+                    <p class="text-gray-600">Supports JPG, PNG formats • Max 1280x720</p>
+                </button>
+                <input type="file" id="imageUpload" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+            </div>
+        </div>
+
+        <!-- Main Interface (Hidden Initially) -->
+        <div id="mainInterface" class="hidden content-area px-4 py-3">
+            <div class="grid grid-cols-12 gap-3 h-full">
+                <!-- LEFT: Image Display -->
+                <div class="col-span-9 bg-white rounded-xl shadow-2xl p-3 flex flex-col" style="height: calc(100vh - 80px);">
+                    <div class="flex justify-between items-center mb-2">
+                        <h2 class="text-base font-bold text-gray-800 flex items-center gap-2">
+                            <i class="ti ti-photo"></i>
+                            Image Preview
+                        </h2>
+                        <button onclick="resetApp()" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-2 text-sm">
+                            <i class="ti ti-upload"></i>
+                            Upload New
+                        </button>
+                    </div>
+                    <div class="video-container flex-1 mb-2" style="max-height: calc(100vh - 200px);">
+                        <img id="videoStream" src="{{ url_for('video_feed') }}" alt="Processed Image">
+                    </div>
+                    
+                    <!-- Object Detection Stats -->
+                    <div class="bg-gradient-to-r from-green-500 to-green-700 text-white p-2 rounded-xl text-center">
+                        <div class="text-xl font-bold flex items-center justify-center gap-2">
+                            <i class="ti ti-radar-2"></i>
+                            <span id="objects">0</span>
+                        </div>
+                        <div class="text-xs uppercase tracking-wider">Objects Detected</div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Tools Panel -->
+                <div class="col-span-3 tools-panel" style="height: calc(100vh - 80px);">
+                    <!-- Student 1: AUNG MYINT MYAT -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden flex-shrink-0">
+                        <button onclick="toggleSection('student1')" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white p-3.5 text-left font-bold flex justify-between items-center text-base hover:from-blue-600 hover:to-blue-700 transition-all">
+                            <span class="flex items-center gap-2">
+                                <i class="ti ti-user text-lg"></i>
+                                AUNG MYINT MYAT
+                            </span>
+                            <i id="arrow1" class="ti ti-chevron-right text-lg"></i>
+                        </button>
+                        <div class="bg-blue-50 px-4 py-2.5 border-b border-blue-100">
+                            <p class="text-sm text-gray-800 font-bold flex items-center gap-2">
+                                <i class="ti ti-adjustments text-base"></i>
+                                Enhancement Filters
+                            </p>
+                        </div>
+                        <div id="student1" class="control-panel p-3 space-y-2">
+                            
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('brightness', 'brightness')">
+                                <i class="ti ti-brightness text-lg"></i>
+                                Brightness
+                            </button>
+                            <div id="ctrl-brightness" class="filter-controls bg-blue-50 p-2.5 rounded-lg border border-blue-100">
+                                <label class="text-sm font-bold text-gray-700">Level: <span id="val-brightness" class="text-blue-600">50</span></label>
+                                <input type="range" min="-100" max="100" value="50" class="w-full h-2 mt-1" oninput="updateParameter('brightness', this.value)">
+                            </div>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('contrast', 'contrast')">
+                                <i class="ti ti-contrast text-lg"></i>
+                                Contrast
+                            </button>
+                            <div id="ctrl-contrast" class="filter-controls bg-blue-50 p-2.5 rounded-lg border border-blue-100">
+                                <label class="text-sm font-bold text-gray-700">Level: <span id="val-contrast" class="text-blue-600">1.5</span></label>
+                                <input type="range" min="0.5" max="3" step="0.1" value="1.5" class="w-full h-2 mt-1" oninput="updateParameter('contrast', this.value)">
+                            </div>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('sharpening', 'sharpen')">
+                                <i class="ti ti-focus-2 text-lg"></i>
+                                Sharpening
+                            </button>
+                            <div id="ctrl-sharpen" class="filter-controls bg-blue-50 p-2.5 rounded-lg border border-blue-100">
+                                <label class="text-sm font-bold text-gray-700">Strength: <span id="val-sharpen" class="text-blue-600">9</span></label>
+                                <input type="range" min="5" max="15" value="9" class="w-full h-2 mt-1" oninput="updateParameter('sharpen', this.value)">
+                            </div>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('blur', 'blur')">
+                                <i class="ti ti-blur text-lg"></i>
+                                Blur
+                            </button>
+                            <div id="ctrl-blur" class="filter-controls bg-blue-50 p-2.5 rounded-lg border border-blue-100">
+                                <label class="text-sm font-bold text-gray-700">Kernel: <span id="val-blur" class="text-blue-600">15</span></label>
+                                <input type="range" min="3" max="31" step="2" value="15" class="w-full h-2 mt-1" oninput="updateParameter('blur', this.value)">
+                            </div>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-blue-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('histogram_equalization', null)">
+                                <i class="ti ti-chart-histogram text-lg"></i>
+                                Histogram EQ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Student 2: SWAN HTET -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden flex-shrink-0">
+                        <button onclick="toggleSection('student2')" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white p-3.5 text-left font-bold flex justify-between items-center text-base hover:from-green-600 hover:to-green-700 transition-all">
+                            <span class="flex items-center gap-2">
+                                <i class="ti ti-user text-lg"></i>
+                                SWAN HTET
+                            </span>
+                            <i id="arrow2" class="ti ti-chevron-right text-lg"></i>
+                        </button>
+                        <div class="bg-green-50 px-4 py-2.5 border-b border-green-100">
+                            <p class="text-sm text-gray-800 font-bold flex items-center gap-2">
+                                <i class="ti ti-slice text-base"></i>
+                                Segmentation Filters
+                            </p>
+                        </div>
+                        <div id="student2" class="control-panel p-3 space-y-2">
+                            
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-green-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('edge_detection', null)">
+                                <i class="ti ti-scan text-lg"></i>
+                                Edge Detection
+                            </button>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-green-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('thresholding', 'threshold')">
+                                <i class="ti ti-switch-3 text-lg"></i>
+                                Thresholding
+                            </button>
+                            <div id="ctrl-threshold" class="filter-controls bg-green-50 p-2.5 rounded-lg border border-green-100">
+                                <label class="text-sm font-bold text-gray-700">Value: <span id="val-threshold" class="text-green-600">127</span></label>
+                                <input type="range" min="0" max="255" value="127" class="w-full h-2 mt-1" oninput="updateParameter('threshold', this.value)">
+                            </div>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-green-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('adaptive_threshold', null)">
+                                <i class="ti ti-target text-lg"></i>
+                                Adaptive Thresh
+                            </button>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-green-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('morphological', null)">
+                                <i class="ti ti-settings text-lg"></i>
+                                Morphological
+                            </button>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-green-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('contour_detection', null)">
+                                <i class="ti ti-shape text-lg"></i>
+                                Contour Detection
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Student 3: ARKAR PYAE PHYO -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden flex-shrink-0">
+                        <button onclick="toggleSection('student3')" class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white p-3.5 text-left font-bold flex justify-between items-center text-base hover:from-purple-600 hover:to-purple-700 transition-all">
+                            <span class="flex items-center gap-2">
+                                <i class="ti ti-user text-lg"></i>
+                                ARKAR PYAE PHYO
+                            </span>
+                            <i id="arrow3" class="ti ti-chevron-right text-lg"></i>
+                        </button>
+                        <div class="bg-purple-50 px-4 py-2.5 border-b border-purple-100">
+                            <p class="text-sm text-gray-800 font-bold flex items-center gap-2">
+                                <i class="ti ti-transform text-base"></i>
+                                Transformation Filters
+                            </p>
+                        </div>
+                        <div id="student3" class="control-panel p-3 space-y-2">
+                            
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-purple-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('grayscale', null)">
+                                <i class="ti ti-palette text-lg"></i>
+                                Grayscale
+                            </button>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-purple-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('negative', null)">
+                                <i class="ti ti-arrows-exchange text-lg"></i>
+                                Negative
+                            </button>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-purple-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('log_transform', null)">
+                                <i class="ti ti-chart-line text-lg"></i>
+                                Log Transform
+                            </button>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-purple-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('gamma_correction', 'gamma')">
+                                <i class="ti ti-wand text-lg"></i>
+                                Gamma Correction
+                            </button>
+                            <div id="ctrl-gamma" class="filter-controls bg-purple-50 p-2.5 rounded-lg border border-purple-100">
+                                <label class="text-sm font-bold text-gray-700">Gamma: <span id="val-gamma" class="text-purple-600">1.5</span></label>
+                                <input type="range" min="0.1" max="3" step="0.1" value="1.5" class="w-full h-2 mt-1" oninput="updateParameter('gamma', this.value)">
+                            </div>
+
+                            <button class="filter-button w-full p-2.5 border-2 border-gray-200 rounded-lg hover:border-purple-500 hover:shadow-md transition-all text-left text-sm font-medium flex items-center gap-2" onclick="applyFilter('rotation', 'rotation')">
+                                <i class="ti ti-rotate-clockwise text-lg"></i>
+                                Rotation
+                            </button>
+                            <div id="ctrl-rotation" class="filter-controls bg-purple-50 p-2.5 rounded-lg border border-purple-100">
+                                <label class="text-sm font-bold text-gray-700">Angle: <span id="val-rotation" class="text-purple-600">45</span>°</label>
+                                <input type="range" min="0" max="360" value="45" class="w-full h-2 mt-1" oninput="updateParameter('rotation', this.value)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Object Detection Controls -->
+                    <div class="bg-white rounded-xl shadow-lg p-2.5 flex-shrink-0">
+                        <h3 class="font-bold text-gray-800 mb-1.5 text-sm flex items-center gap-2">
+                            <i class="ti ti-robot"></i>
+                            Object Detection
+                        </h3>
+                        <div class="space-y-1.5">
+                            <div>
+                                <label class="text-xs font-semibold">Confidence: <span id="thresholdValue">0.25</span></label>
+                                <input type="range" min="0.1" max="0.9" step="0.05" value="0.25" class="w-full" oninput="updateConfidence(this.value)">
+                            </div>
+                            <button id="detectBtn" onclick="runDetection()" 
+                                    class="w-full bg-gradient-to-r from-blue-500 to-blue-700 text-white py-1.5 rounded-lg font-bold hover:shadow-xl transition-all text-xs flex items-center justify-center gap-2">
+                                <i class="ti ti-scan"></i>
+                                Detect Objects
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFilter = 'none';
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const formData = new FormData();
+                formData.append('image', file);
+                
+                fetch('/upload_image', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('uploadSection').classList.add('hidden');
+                        document.getElementById('mainInterface').classList.remove('hidden');
+                    } else {
+                        alert('Error: ' + data.error);
+                    }
+                });
+            }
+        }
+
+        function resetApp() {
+            document.getElementById('uploadSection').classList.remove('hidden');
+            document.getElementById('mainInterface').classList.add('hidden');
+            document.getElementById('imageUpload').value = '';
+        }
+
+        function toggleSection(section) {
+            const panel = document.getElementById(section);
+            const arrow = document.getElementById('arrow' + section.slice(-1));
+            
+            // Close all other sections
+            ['student1', 'student2', 'student3'].forEach(s => {
+                if (s !== section) {
+                    const otherPanel = document.getElementById(s);
+                    const otherArrow = document.getElementById('arrow' + s.slice(-1));
+                    otherPanel.classList.remove('active');
+                    otherArrow.className = 'ti ti-chevron-right';
+                }
+            });
+            
+            // Toggle current section
+            if (panel.classList.contains('active')) {
+                panel.classList.remove('active');
+                arrow.className = 'ti ti-chevron-right';
+            } else {
+                panel.classList.add('active');
+                arrow.className = 'ti ti-chevron-down';
+            }
+        }
+
+        function applyFilter(filterName, controlId) {
+            currentFilter = filterName;
+            
+            // Hide all filter controls first
+            document.querySelectorAll('.filter-controls').forEach(ctrl => {
+                ctrl.classList.remove('active');
+            });
+            
+            // Show control for current filter if it has one
+            if (controlId) {
+                const ctrl = document.getElementById('ctrl-' + controlId);
+                if (ctrl) {
+                    ctrl.classList.add('active');
+                }
+            }
+            
+            // Apply the filter
+            fetch('/set_filter', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ filter: filterName })
+            });
+            
+            // Update active state
+            document.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function updateParameter(param, value) {
+            document.getElementById('val-' + param).textContent = value;
+            fetch('/set_parameter', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ parameter: param, value: value })
+            });
+        }
+
+        function runDetection() {
+            const btn = document.getElementById('detectBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="ti ti-loader animate-spin"></i> Detecting...';
+            
+            // Trigger detection
+            fetch('/toggle_detection', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ enabled: true })
+            })
+            .then(() => {
+                // Wait a moment for detection to process
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="ti ti-scan"></i> Detect Objects';
+                }, 1000);
+            });
+        }
+
+        function updateConfidence(value) {
+            document.getElementById('thresholdValue').textContent = value;
+            fetch('/set_confidence', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ confidence: parseFloat(value) })
+            });
+        }
+
+        setInterval(() => {
+            fetch('/stats')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('objects').textContent = data.objects;
+                })
+                .catch(() => {});
+        }, 1000);
+    </script>
+</body>
+</html>
