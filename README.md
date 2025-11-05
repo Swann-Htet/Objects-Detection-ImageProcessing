@@ -1,76 +1,780 @@
-# 🎨 AI Vision Studio - Advanced Image Processing Web Application# Image Processing and Application - Object Detection V2.0 🚀# Image Processing and Application - Object Detection# AI Vision Studio - Step by Step
+<div align="center"><div align="center">
 
 
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
-
-[![Flask](https://img.shields.io/badge/Flask-2.3+-green.svg)](https://flask.palletsprojects.com/)
-
-[![OpenCV](https://img.shields.io/badge/OpenCV-4.8+-red.svg)](https://opencv.org/)**ENHANCED VERSION with 35+ Advanced Functions!**
-
-[![YOLO](https://img.shields.io/badge/YOLO-v11-yellow.svg)](https://github.com/ultralytics/ultralytics)
+# 🎯 Object Detection with Image Processing# � Object Detection with Image Processing
 
 
 
-**A comprehensive web-based image processing platform featuring histogram analysis, spatial/frequency filtering, edge detection, segmentation, morphological operations, geometric transformations, and AI-powered object detection.**
-
-A comprehensive web-based image processing application featuring **35+ academic image processing functions** across three student modules, powered by **YOLOv11 object detection** with a beautiful, responsive interface.A comprehensive web-based image processing application featuring **24+ academic image processing functions** across three student modules, powered by **YOLOv11 object detection** with a beautiful, responsive interface.A beautiful web-based AI vision application with a **step-by-step interface** powered by Tailwind CSS and Manrope font.
-
-🌐 **Live Demo:** [https://stellarion.app](https://stellarion.app) | [http://139.59.113.53:5000](http://139.59.113.53:5000)
+### Advanced AI Vision Studio | Web-Based Image Processing Platform### Advanced AI Vision Studio | Web-Based Image Processing Platform
 
 
 
----
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 
-🌐 **Live Demo**: [https://www.stellarion.app](https://www.stellarion.app)
+[![Flask](https://img.shields.io/badge/Flask-3.1+-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)[![Flask](https://img.shields.io/badge/Flask-3.1+-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.12+-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)[![OpenCV](https://img.shields.io/badge/OpenCV-4.12+-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
+
+[![YOLOv11](https://img.shields.io/badge/YOLO-v11-00FFFF?style=for-the-badge&logo=yolo&logoColor=black)](https://github.com/ultralytics/ultralytics)[![YOLOv11](https://img.shields.io/badge/YOLO-v11-00FFFF?style=for-the-badge&logo=yolo&logoColor=black)](https://github.com/ultralytics/ultralytics)
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge&logo=vercel&logoColor=white)](https://stellarion.app)[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge&logo=vercel&logoColor=white)](https://stellarion.app)
+
+
+
+**🌐 Live Demo:** [stellarion.app](https://stellarion.app) | **📍 Server:** 139.59.113.53**🌐 Live Demo:** [stellarion.app](https://stellarion.app) | **📍 Server:** 139.59.113.53
+
+
+
+</div></div>
+
+
+
+------
+
+
 
 ## 📋 Table of Contents
 
 
 
-- [Overview](#overview)
+- [🌟 Overview](#-overview)[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 
-- [Features](#features)---🌐 **Live Demo**: [https://www.stellarion.app](https://www.stellarion.app)## ✨ Features
+- [✨ Features](#-features)
 
-- [Team Members](#team-members)
+- [👥 Team](#-team)[![Flask](https://img.shields.io/badge/Flask-2.3+-green.svg)](https://flask.palletsprojects.com/)
 
-- [Technology Stack](#technology-stack)
+- [🚀 Quick Start](#-quick-start)
 
-- [Installation](#installation)
+- [🎨 Function Modules](#-function-modules)[![OpenCV](https://img.shields.io/badge/OpenCV-4.8+-red.svg)](https://opencv.org/)**ENHANCED VERSION with 35+ Advanced Functions!**
 
-- [Usage](#usage)## 👥 Team Members
+- [🛠️ Technology Stack](#️-technology-stack)
 
-- [Project Structure](#project-structure)
+- [🌐 Deployment](#-deployment)[![YOLO](https://img.shields.io/badge/YOLO-v11-yellow.svg)](https://github.com/ultralytics/ultralytics)
 
-- [Deployment](#deployment)
+- [📊 Performance](#-performance)
+
+- [🔒 Security](#-security)
+
+- [📄 License](#-license)
+
+**A comprehensive web-based image processing platform featuring histogram analysis, spatial/frequency filtering, edge detection, segmentation, morphological operations, geometric transformations, and AI-powered object detection.**
+
+---
+
+A comprehensive web-based image processing application featuring **35+ academic image processing functions** across three student modules, powered by **YOLOv11 object detection** with a beautiful, responsive interface.A comprehensive web-based image processing application featuring **24+ academic image processing functions** across three student modules, powered by **YOLOv11 object detection** with a beautiful, responsive interface.A beautiful web-based AI vision application with a **step-by-step interface** powered by Tailwind CSS and Manrope font.
+
+## 🌟 Overview
+
+🌐 **Live Demo:** [https://stellarion.app](https://stellarion.app) | [http://139.59.113.53:5000](http://139.59.113.53:5000)
+
+A comprehensive web-based image processing platform featuring **35+ academic image processing functions** organized across three student modules, powered by **YOLOv11 object detection** with a modern, responsive interface.
+
+
+
+### ✨ Key Highlights
+
+---
+
+- 🎨 **35+ Image Processing Functions** - Enhancement, segmentation, transformation
+
+- 🤖 **AI Object Detection** - YOLOv11 with 80+ COCO classes🌐 **Live Demo**: [https://www.stellarion.app](https://www.stellarion.app)
+
+- 💻 **Modern UI** - Tailwind CSS with responsive design
+
+- 🔍 **Interactive Tools** - Zoom, fullscreen comparison, real-time preview## 📋 Table of Contents
+
+- 🚀 **Production Ready** - Deployed on DigitalOcean with SSL/TLS
+
+- 📱 **Mobile Responsive** - Optimized for all screen sizes
+
+
+
+---- [Overview](#overview)
+
+
+
+## ✨ Features- [Features](#features)---🌐 **Live Demo**: [https://www.stellarion.app](https://www.stellarion.app)## ✨ Features
+
+
+
+### 🎨 Image Processing Capabilities- [Team Members](#team-members)
+
+
+
+<table>- [Technology Stack](#technology-stack)
+
+<tr>
+
+<td width="33%">- [Installation](#installation)
+
+
+
+**🔆 Enhancement**- [Usage](#usage)## 👥 Team Members
+
+- Histogram Equalization
+
+- Brightness/Contrast- [Project Structure](#project-structure)
+
+- Gamma Correction
+
+- Sharpening & Blur- [Deployment](#deployment)
+
+- Frequency Filters
 
 - [Documentation](#documentation)
 
-- **ARKAR PYAE PHYO** - Geometric Transformations & Image Registration (12 functions) ⬆️---- **� Step 1**: Choose between **Live Webcam** or **Upload Image**
+</td>
 
----
+<td width="33%">- **ARKAR PYAE PHYO** - Geometric Transformations & Image Registration (12 functions) ⬆️---- **� Step 1**: Choose between **Live Webcam** or **Upload Image**
 
-- **SWAN HTET** - Segmentation, Edge Detection & Color Analysis (14 functions) ⬆️
 
-## 🎯 Overview
+
+**✂️ Segmentation**---
+
+- Edge Detection (Sobel, Prewitt, Canny)
+
+- Color Segmentation (RGB/HSV)- **SWAN HTET** - Segmentation, Edge Detection & Color Analysis (14 functions) ⬆️
+
+- Region Growing
+
+- Thresholding (Otsu, Adaptive)## 🎯 Overview
+
+- Morphological Operations
 
 - **AUNG MYINT MYAT** - Image Enhancement & Histogram Processing (10 functions) ⬆️- **🎨 Step 2**: Apply one of **18 Professional Filters**
 
-AI Vision Studio is a state-of-the-art image processing web application developed as an academic project. It integrates classical computer vision techniques with modern deep learning for comprehensive image analysis and transformation capabilities.
+</td>
+
+<td width="33%">AI Vision Studio is a state-of-the-art image processing web application developed as an academic project. It integrates classical computer vision techniques with modern deep learning for comprehensive image analysis and transformation capabilities.
 
 
 
-**Key Highlights:**
+**🔄 Transformation**
 
-- ✨ 35+ image processing functions---## 👥 Team Members- **🤖 Step 3**: **Adjust Threshold** and **Detect Objects** (can detect multiple times)
+- Translation & Rotation
+
+- Scaling & Flipping**Key Highlights:**
+
+- Affine & Perspective
+
+- Radial Distortion Correction- ✨ 35+ image processing functions---## 👥 Team Members- **🤖 Step 3**: **Adjust Threshold** and **Detect Objects** (can detect multiple times)
+
+- Image Registration
 
 - 🎨 Modern, responsive UI with Tailwind CSS
 
-- 🔍 Chrome-style zoom functionality
+</td>
+
+</tr>- 🔍 Chrome-style zoom functionality
+
+</table>
 
 - 🤖 YOLO v11 object detection
 
+### 🤖 AI Object Detection
+
 - 🚀 Production-ready deployment## ✨ **NEW IN VERSION 2.0!** 🎉- **📱 Responsive Design**: Beautiful layout that adapts to any screen size
+
+- **YOLOv11 Integration** - State-of-the-art real-time detection
+
+- **80+ Object Classes** - COCO dataset (person, car, dog, etc.)
+
+- **Adjustable Confidence** - Threshold from 0.1 to 0.9
+
+- **Visual Feedback** - Bounding boxes with labels and confidence scores---
+
+- **Performance Metrics** - FPS and detection count
+
+
+
+---
+
+## ✨ Features### 🆕 Student 1 Enhancements (AUNG MYINT MYAT)- **ARKAR PYAE PHYO** - Geometric Transformations (6 functions)- **🎭 Modern UI**: Powered by Tailwind CSS with Manrope font family
+
+## 👥 Team
+
+
+
+<table>
+
+<tr>### 🎨 Student 1: Histogram & Filtering (SWAN HTET)- ✅ **Histogram Matching** - Match histogram to reference image
+
+<td align="center" width="33%">
+
+<img src="https://ui-avatars.com/api/?name=Aung+Myint+Myat&background=3B82F6&color=fff&size=128" width="100" style="border-radius:50%"/>
+
+<br/>
+
+<b>AUNG MYINT MYAT</b>**Histogram Analysis**- ✅ **Adjustable Brightness/Contrast** - Sliders for real-time adjustment (-100 to +100)- **SWAN HTET** - Segmentation & Edge Detection (9 functions)  
+
+<br/>
+
+<sub>Image Enhancement</sub>- Histogram equalization for contrast enhancement
+
+<br/>
+
+<sub>10 Functions</sub>- Brightness & contrast adjustment with live sliders- ✅ **Gray-Level Transformations** - Log, Gamma, and Negative transforms
+
+</td>
+
+<td align="center" width="33%">- Gamma correction with gray-level transforms
+
+<img src="https://ui-avatars.com/api/?name=Swan+Htet&background=10B981&color=fff&size=128" width="100" style="border-radius:50%"/>
+
+<br/>- **AUNG MYINT MYAT** - Image Enhancement (8 functions)## 🚀 Quick Start
+
+<b>SWAN HTET</b>
+
+<br/>**Spatial Domain Filtering**
+
+<sub>Segmentation & Detection</sub>
+
+<br/>- Mean filter (averaging) - Noise reduction### 🆕 Student 2 Enhancements (SWAN HTET)
+
+<sub>14 Functions</sub>
+
+</td>- Median filter - Salt & pepper noise removal
+
+<td align="center" width="33%">
+
+<img src="https://ui-avatars.com/api/?name=Arkar+Pyae+Phyo&background=8B5CF6&color=fff&size=128" width="100" style="border-radius:50%"/>- Laplacian sharpening - Edge enhancement- ✅ **Edge Detector Comparison** - Compare Sobel, Prewitt, and Canny in RGB channels
+
+<br/>
+
+<b>ARKAR PYAE PHYO</b>- High-pass filter - Detail preservation
+
+<br/>
+
+<sub>Geometric Transformation</sub>- ✅ **Region Growing Segmentation** - Region-based segmentation from seed point
+
+<br/>
+
+<sub>12 Functions</sub>**Frequency Domain Filtering**
+
+</td>
+
+</tr>- Low-pass filter (FFT-based smoothing)- ✅ **Color-based Segmentation** - RGB and HSV color space segmentation---1. **Run the Application**:
+
+</table>
+
+- High-pass filter (Edge enhancement)
+
+---
+
+- Band-pass filter (Frequency isolation)- ✅ **Shape-based Segmentation** - Morphological shape detection and classification
+
+## 🚀 Quick Start
+
+- Real-time FFT visualization
+
+### Prerequisites
+
+   ```bash
+
+```bash
+
+Python 3.8+### 🔍 Student 2: Edge Detection & Segmentation (SWAN HTET)
+
+pip package manager
+
+Modern web browser### 🆕 Student 3 Enhancements (ARKAR PYAE PHYO)
+
+```
+
+**Edge Detection**
+
+### Installation
+
+- Sobel operator (gradient-based)- ✅ **Parametric Transformations** - Adjustable scaling (0-200%) and rotation (0-360°)## ✨ Key Features   python web_app.py
+
+```bash
+
+# Clone repository- Prewitt operator (edge approximation)
+
+git clone https://github.com/Swann-Htet/Objects-Detection-ImageProcessing.git
+
+cd Objects-Detection-ImageProcessing- Canny edge detection (multi-stage)- ✅ **Interpolation Methods** - Nearest-neighbor, Bilinear, Bicubic options
+
+
+
+# Install dependencies- **Side-by-side comparison modal** ✨
+
+pip install -r requirements.txt
+
+- ✅ **Forward & Reverse Image Warping** - Advanced deformation techniques   ```
+
+# Run application
+
+python web_app_academic.py**Thresholding & Segmentation**
+
+```
+
+- Otsu's automatic thresholding- ✅ **Radial Distortion Correction** - Lens distortion correction (barrel/pincushion)
+
+### Access
+
+- Adaptive thresholding (local)
+
+Open your browser and navigate to:
+
+```- Region growing segmentation- ✅ **Image Registration** - Feature-based image alignment using ORB### 🎨 24+ Image Processing Functions   Or simply double-click `START.bat`
+
+http://localhost:5000
+
+```
+
+
+
+Or use the quick launcher:**Color Segmentation**
+
+```bash
+
+# Windows- RGB segmentation with color picker
+
+START.bat
+
+- HSV segmentation with tolerance control---- **Student 1 (AUNG MYINT MYAT)**: Histogram Equalization, Contrast Adjustment, Spatial & Frequency Filters
+
+# Linux/Mac
+
+./deploy.sh- Shape-based detection (circles, ellipses)
+
+```
+
+
+
+---
+
+**Morphological Operations**
+
+## 🎨 Function Modules
+
+- Dilation - Expand regions## 📊 Complete Function List- **Student 2 (SWAN HTET)**: Edge Detection (Sobel, Prewitt, Canny), Segmentation, Morphological Operations2. **Open Browser**:
+
+### 🔵 Student 1: AUNG MYINT MYAT - Image Enhancement (10 Functions)
+
+- Erosion - Shrink regions
+
+| # | Function | Description | Parameters |
+
+|---|----------|-------------|------------|- Opening - Remove noise
+
+| 1 | Histogram Equalization | Improves contrast | None |
+
+| 2 | Histogram Matching | Match reference histogram | Reference image |- Closing - Fill holes
+
+| 3 | Brightness/Contrast | Adjustable enhancement | -100 to +100 |
+
+| 4 | Gamma Correction | Power-law transformation | Gamma value |### Student 1: AUNG MYINT MYAT - Image Enhancement (10 Functions)- **Student 3 (ARKAR PYAE PHYO)**: Translation, Scaling, Rotation, Flipping   Navigate to `http://localhost:5000`
+
+| 5 | Mean Filter | Noise reduction | Kernel size |
+
+| 6 | Median Filter | Salt-pepper noise removal | Kernel size |### 🔄 Student 3: Geometric Transformations (ARKAR PYAE PHYO)
+
+| 7 | Laplacian Filter | Edge enhancement | Alpha value |
+
+| 8 | High-Pass Filter | Detail preservation | Strength |
+
+| 9 | Low-Pass Filter | Frequency smoothing | Cutoff frequency |
+
+| 10 | Band-Pass Filter | Frequency range selection | Cutoff frequency |**Visual Zoom (Chrome-Style)**
+
+
+
+### 🟢 Student 2: SWAN HTET - Segmentation & Detection (14 Functions)- ➖/➕ buttons for instant zoom| # | Function | Description | Parameters |
+
+
+
+| # | Function | Description | Parameters |- Keyboard shortcuts (Ctrl + +/-)
+
+|---|----------|-------------|------------|
+
+| 1 | Sobel Edge Detection | Gradient-based edges | Threshold |- Real-time zoom level display (25%-500%)|---|----------|-------------|------------|
+
+| 2 | Prewitt Edge Detection | Alternative gradient | Threshold |
+
+| 3 | Canny Edge Detection | Multi-stage optimal | Low/High threshold |- Pan & scroll when zoomed
+
+| 4 | Edge Comparison | Compare all detectors | Threshold |
+
+| 5 | Otsu Thresholding | Automatic binary | None || 1 | **Histogram Equalization** | Improves contrast by redistributing intensity | None |### 🤖 Advanced Object Detection3. **Follow the Steps**:
+
+| 6 | Adaptive Thresholding | Local threshold | Block size, C |
+
+| 7 | Region Growing | Seed-based segmentation | Seed point, Threshold |**Basic Transformations**
+
+| 8 | RGB Segmentation | Color range filtering | RGB bounds |
+
+| 9 | HSV Segmentation | Hue-based filtering | HSV bounds |- Translation (4 directions)| 2 | **Histogram Matching** 🆕 | Match to reference image histogram | Reference image |
+
+| 10 | Morphological Dilation | Expand regions | Kernel size |
+
+| 11 | Morphological Erosion | Shrink regions | Kernel size |- Rotation (45°, 90°, 180°, 270°)
+
+| 12 | Morphological Opening | Noise removal | Kernel size |
+
+| 13 | Morphological Closing | Gap filling | Kernel size |- Scaling (50%, 75%, 150%, 200%)| 3 | **Brightness/Contrast** 🆕 | Adjustable brightness & contrast | -100 to +100 each |- **YOLOv11** integration for real-time object detection   - **Step 1**: Choose your source (Webcam or Image)
+
+| 14 | Shape-based Segmentation | Detect shapes | Min area |
+
+- All with bilinear interpolation
+
+### 🟣 Student 3: ARKAR PYAE PHYO - Transformations (12 Functions)
+
+| 4 | **Gray-Level Transform** 🆕 | Log, Gamma, Negative transforms | Type, Gamma value |
+
+| # | Function | Description | Parameters |
+
+|---|----------|-------------|------------|**Advanced Transformations**
+
+| 1 | Translation | Position shift | TX, TY pixels |
+
+| 2 | Scaling | Resize with interpolation | 0-200% |- Affine transformation (6-parameter)| 5 | **Mean Filter** | Smoothing using average of neighbors | Kernel size |- Adjustable confidence threshold (0.1 - 0.9)   - **Step 2**: Select and apply filters in real-time
+
+| 3 | Rotation | Rotate with interpolation | 0-360° |
+
+| 4 | Interpolation Methods | Quality comparison | Method type |- Perspective transformation (8-parameter)
+
+| 5 | Forward Warping | Wave distortion | Strength |
+
+| 6 | Reverse Warping | Inverse distortion | Strength |- Shear transformation (X/Y axis)| 6 | **Median Filter** | Salt-and-pepper noise removal | Kernel size |
+
+| 7 | Radial Distortion | Lens correction | K1, K2 |
+
+| 8 | Image Registration | Feature alignment | Reference image |
+
+| 9 | Flip Horizontal | Mirror left-right | None |
+
+| 10 | Flip Vertical | Mirror top-bottom | None |**Interpolation Methods**| 7 | **Laplacian Filter** | Edge enhancement and sharpening | Alpha value |- Detection works on **filtered images** (not just original)   - **Step 3**: Adjust confidence threshold and toggle detection
+
+| 11 | Flip Both | 180° rotation | None |
+
+| 12 | Affine Transform | 6-parameter transform | Matrix |- Nearest neighbor (fast, blocky)
+
+
+
+---- Bilinear (smooth, moderate)| 8 | **High-Pass Filter** | Emphasizes edges and details | Strength |
+
+
+
+## 🛠️ Technology Stack- Bicubic (highest quality)
+
+
+
+### Backend- **Side-by-side comparison** ✨| 9 | **Low-Pass Filter** | Frequency domain smoothing | Cutoff frequency |- Bounding boxes with class labels and confidence scores
+
+
+
+- **Python 3.8+** - Core language
+
+- **Flask 3.1.2** - Web framework
+
+- **OpenCV 4.12.0** - Computer vision**Advanced Features**| 10 | **Band-Pass Filter** | Keeps specific frequency range | Cutoff frequency |
+
+- **NumPy** - Numerical computing
+
+- **Pillow** - Image manipulation- Forward mapping demonstration
+
+- **Ultralytics YOLOv11** - Object detection
+
+- **Flask-Limiter** - Rate limiting- Reverse mapping demonstration## 📋 Features Breakdown
+
+
+
+### Frontend- Radial distortion correction
+
+
+
+- **HTML5 + CSS3** - Modern web standards- Image registration (ORB & SIFT features)### Student 2: SWAN HTET - Segmentation & Edge Detection (14 Functions)
+
+- **Tailwind CSS 3.4** - Utility-first CSS
+
+- **Vanilla JavaScript** - No framework dependencies
+
+- **Tabler Icons** - Beautiful icons
+
+- **Manrope Font** - Professional typography**Flip Operations**### 🖼️ Enhanced User Experience
+
+
+
+### AI/ML- Horizontal flip (mirror)
+
+
+
+- **YOLOv11 Nano** - Real-time detection- Vertical flip| # | Function | Description | Parameters |
+
+- **PyTorch 2.9.0** - Deep learning framework
+
+- **80 COCO Classes** - Pre-trained model- Both axes flip (180° rotation)
+
+
+
+---|---|----------|-------------|------------|- **Fullscreen Modal**: Click any image to view both original and processed in fullscreen### Step 1: Choose Source
+
+
+
+## 🌐 Deployment### 🤖 AI Object Detection (YOLO v11)
+
+
+
+### Production Environment- Real-time object detection| 1 | **Sobel Edge Detection** | Gradient-based edge detection | Threshold |
+
+
+
+- **Platform**: DigitalOcean Ubuntu 24.04 LTS- 80+ object classes (COCO dataset)
+
+- **Domain**: [stellarion.app](https://stellarion.app)
+
+- **Server IP**: 139.59.113.53- Confidence threshold adjustment| 2 | **Prewitt Edge Detection** | Alternative gradient operator | Threshold |- **Side-by-Side Comparison**: Original and processed images displayed together- **Live Webcam**: Real-time video processing from your camera
+
+- **SSL**: Let's Encrypt (auto-renewed)
+
+- Bounding box visualization
+
+### Infrastructure
+
+- Processing time display| 3 | **Canny Edge Detection** | Multi-stage optimal edge detector | Low/High threshold |
+
+- **Process Manager**: PM2 (auto-restart, monitoring)
+
+- **Web Server**: Apache 2.4.58 (reverse proxy)
+
+- **Rate Limiting**: Flask-Limiter (endpoint-specific)
+
+- **Error Monitoring**: PM2 logs + fail2ban---| 4 | **Edge Comparison** 🆕 | Compare all three edge detectors | Threshold |- **Responsive Layout**: 8-4 column grid (66.67% images, 33.33% filters)- **Upload Image**: Process static image files (JPG, PNG)
+
+
+
+### Deployment Commands
+
+
+
+```bash## 👥 Team Members| 5 | **Otsu Thresholding** | Automatic binary segmentation | None |
+
+# Upload to server
+
+scp -r templates/ root@139.59.113.53:/var/www/ImageProcessing/
+
+scp web_app_academic.py root@139.59.113.53:/var/www/ImageProcessing/
+
+| Role | Name | Responsibilities || 6 | **Region Growing** 🆕 | Seed-based region segmentation | Seed point, Threshold |- **Smooth Animations**: Collapsible sections with transition effects
+
+# SSH and restart
+
+ssh root@139.59.113.53|------|------|-----------------|
+
+cd /var/www/ImageProcessing
+
+pm2 restart all| **Student 1** | AUNG MYINT MYAT | Histogram Analysis, Filtering || 7 | **RGB Color Segmentation** 🆕 | Segment by RGB color range | Lower/Upper bounds |
+
+```
+
+| **Student 2** | SWAN HTET | Edge Detection, Segmentation |
+
+---
+
+| **Student 3** | ARKAR PYAE PHYO | Geometric Transformations || 8 | **HSV Color Segmentation** 🆕 | Segment by HSV color range | Hue range |- **Accordion Behavior**: One student section open at a time### Step 2: Apply Filters (18 Options)
+
+## 📊 Performance
+
+
+
+| Operation | Average Time | Notes |
+
+|-----------|-------------|--------|**Course:** Advanced Image Processing  | 9 | **Adaptive Thresholding** | Local threshold calculation | Block size, C value |
+
+| Image Upload | < 1 second | Max 16MB |
+
+| Basic Filters | 50-200ms | Mean, Median, etc. |**Institution:** [Your University Name]  
+
+| Edge Detection | 100-300ms | Sobel, Prewitt, Canny |
+
+| Object Detection | 200-500ms | YOLOv11 |**Academic Year:** 2024-2025| 10 | **Morphological Dilation** | Expands white regions | Kernel size |- **Hover Effects**: Visual feedback on interactive elements- None, Grayscale, Blur, Sharpen
+
+| Image Registration | 1-3 seconds | Feature matching |
+
+
+
+**System**: Intel i5, 8GB RAM, 1920x1080 images
+
+---| 11 | **Morphological Erosion** | Shrinks white regions | Kernel size |
+
+---
+
+
+
+## 🔒 Security
+
+## 🛠️ Technology Stack| 12 | **Morphological Opening** | Erosion then dilation | Kernel size |- Sepia, Negative, Edges, Emboss
+
+### Rate Limiting
+
+- 20 uploads per minute per IP
+
+- 60 filter applications per minute
+
+- 20 object detections per minute### Backend| 13 | **Morphological Closing** | Dilation then erosion | Kernel size |
+
+
+
+### Input Validation- **Python 3.8+** - Core language
+
+- File type checking (JPG, PNG, JPEG only)
+
+- File size limits (16MB max)- **Flask 2.3+** - Web framework| 14 | **Shape-based Segmentation** 🆕 | Detect and classify shapes | Min area |### 🔒 Production-Ready Features- Cartoon, Sketch, HDR, Vintage
+
+- Image format verification
+
+- **OpenCV 4.8+** - Computer vision
+
+### SSL/HTTPS
+
+- TLS 1.2+ encryption- **NumPy** - Numerical computations
+
+- Auto-renewal via Certbot
+
+- HSTS headers enabled- **Pillow** - Image processing
+
+
+
+---- **Ultralytics YOLO v11** - Object detection### Student 3: ARKAR PYAE PHYO - Geometric Transformations (12 Functions)- **Rate Limiting**: Smart endpoint-specific limits (20 uploads/min, 60 filter changes/min)- Cool, Warm, Bright, Contrast
+
+
+
+## 📁 Project Structure
+
+
+
+```### Frontend
+
+ImageProcessing/
+
+├── web_app_academic.py          # Main Flask application- **HTML5** - Structure
+
+├── requirements.txt             # Python dependencies
+
+├── yolo11n.pt                   # YOLO v11 model- **Tailwind CSS 3.3+** - Modern styling| # | Function | Description | Parameters |- **SSL/HTTPS**: Let's Encrypt certificate with auto-renewal- Pencil, Watercolor
+
+├── README.md                    # This file
+
+├── templates/- **JavaScript (ES6+)** - Interactivity
+
+│   ├── index.html               # Step-by-step UI
+
+│   └── index_academic.html      # Academic UI- **Tabler Icons** - Professional icons|---|----------|-------------|------------|
+
+├── data/
+
+│   ├── input/                   # Upload directory
+
+│   └── output/                  # Results directory
+
+├── presentation/### Deployment| 1 | **Translate** | Shift image position | TX, TY pixels |- **PM2 Process Manager**: Zero-downtime deployments and auto-restart
+
+│   └── index.html               # Project presentation
+
+├── START.bat                    # Windows launcher- **DigitalOcean Droplet** - Cloud hosting
+
+└── deploy.sh                    # Linux/Mac launcher
+
+```- **PM2** - Process manager| 2 | **Scale** 🆕 | Resize with interpolation | 0-200%, Interpolation type |
+
+
+
+---- **Nginx** - Reverse proxy
+
+
+
+## 🔧 Troubleshooting- **SSL/TLS** - HTTPS encryption| 3 | **Rotate** 🆕 | Rotate with interpolation | 0-360°, Interpolation type |- **Apache Reverse Proxy**: Port 80/443 → 5000 with caching### Step 3: Object Detection
+
+
+
+### Application Won't Start
+
+
+
+```bash---| 4 | **Interpolate Resize** 🆕 | Resize with method selection | Scale, Method |
+
+# Check port 5000
+
+netstat -ano | findstr :5000
+
+
+
+# Reinstall dependencies## 📦 Installation| 5 | **Forward Warping** 🆕 | Apply wave distortion | Strength |- **Error Handling**: Graceful fallbacks and user-friendly error messages- **Adjustable Threshold**: Slide from 0.1 (less strict) to 0.9 (more strict)
+
+pip install --upgrade -r requirements.txt
+
+```
+
+
+
+### Filters Not Working### Quick Start| 6 | **Reverse Warping** 🆕 | Inverse wave distortion | Strength |
+
+
+
+- Ensure image is uploaded first
+
+- Check browser console for errors
+
+- Verify OpenCV installation```bash| 7 | **Radial Distortion** 🆕 | Correct lens distortion | K1, K2 coefficients |- **Toggle Detection**: Start/Stop detection multiple times
+
+
+
+### Object Detection Fails# Clone repository
+
+
+
+- Verify YOLO model exists: `yolo11n.pt`git clone https://github.com/yourusername/ImageProcessing.git| 8 | **Image Registration** 🆕 | Align to reference image | Reference image |
+
+- Try lowering confidence threshold
+
+- Check PyTorch installationcd ImageProcessing
+
+
+
+---| 9 | **Flip Horizontal** | Mirror left-right | None |---- **Real-time Stats**: View FPS and detected objects count
+
+
+
+## 🎯 Future Enhancements# Install dependencies
+
+
+
+- [ ] Batch image processingpip install -r requirements.txt| 10 | **Flip Vertical** | Mirror top-bottom | None |
+
+- [ ] Video processing support
+
+- [ ] Real-time webcam integration
+
+- [ ] Custom filter parameters
+
+- [ ] Image comparison slider# Run application| 11 | **Flip Both** | 180° rotation | None |- **YOLOv11 Powered**: State-of-the-art AI object detection
+
+- [ ] Export processed images
+
+- [ ] User accounts and historypython web_app_academic.py
+
+- [ ] Mobile app (Android/iOS)
+
+```
+
+---
+
+
+
+## 📄 License
+
+Access at: `http://localhost:5000`---## 🚀 Quick Start
+
+This project is created for **academic and educational purposes**.
+
+
+
+**Academic Project**: Advanced Image Processing Course  
+
+**Year**: 2025### Detailed Setup
 
 
 
@@ -78,323 +782,48 @@ AI Vision Studio is a state-of-the-art image processing web application develope
 
 
 
-## ✨ Features### 🆕 Student 1 Enhancements (AUNG MYINT MYAT)- **ARKAR PYAE PHYO** - Geometric Transformations (6 functions)- **🎭 Modern UI**: Powered by Tailwind CSS with Manrope font family
+## 🙏 Acknowledgments**1. Prerequisites**## 🚀 Quick Start## 🎨 Design Features
 
 
 
-### 🎨 Student 1: Histogram & Filtering (SWAN HTET)- ✅ **Histogram Matching** - Match histogram to reference image
+- **OpenCV Community** - Computer vision library```bash
 
+- **Ultralytics** - YOLOv11 framework
 
+- **Tailwind CSS** - Modern CSS frameworkPython 3.8+
 
-**Histogram Analysis**- ✅ **Adjustable Brightness/Contrast** - Sliders for real-time adjustment (-100 to +100)- **SWAN HTET** - Segmentation & Edge Detection (9 functions)  
+- **Tabler Icons** - Icon library
 
-- Histogram equalization for contrast enhancement
+- **Flask Community** - Web frameworkpip package manager
 
-- Brightness & contrast adjustment with live sliders- ✅ **Gray-Level Transformations** - Log, Gamma, and Negative transforms
 
-- Gamma correction with gray-level transforms
 
-- **AUNG MYINT MYAT** - Image Enhancement (8 functions)## 🚀 Quick Start
+---```### Prerequisites### Prerequisites
 
-**Spatial Domain Filtering**
 
-- Mean filter (averaging) - Noise reduction### 🆕 Student 2 Enhancements (SWAN HTET)
 
-- Median filter - Salt & pepper noise removal
+<div align="center">
 
-- Laplacian sharpening - Edge enhancement- ✅ **Edge Detector Comparison** - Compare Sobel, Prewitt, and Canny in RGB channels
 
-- High-pass filter - Detail preservation
 
-- ✅ **Region Growing Segmentation** - Region-based segmentation from seed point
+**Built with ❤️ by the Image Processing Team****2. Install Python Packages**- Python 3.8+
 
-**Frequency Domain Filtering**
 
-- Low-pass filter (FFT-based smoothing)- ✅ **Color-based Segmentation** - RGB and HSV color space segmentation---1. **Run the Application**:
 
-- High-pass filter (Edge enhancement)
+*Last Updated: November 5, 2025*```bash
 
-- Band-pass filter (Frequency isolation)- ✅ **Shape-based Segmentation** - Morphological shape detection and classification
 
-- Real-time FFT visualization
 
-   ```bash
+**35+ Functions | 3 Students | 1 Powerful Application** 🚀pip install flask opencv-python numpy pillow ultralytics- pip3 package manager- Python 3.8+- **Manrope Font**: Professional typography with weights 300-800
 
-### 🔍 Student 2: Edge Detection & Segmentation (SWAN HTET)
 
-### 🆕 Student 3 Enhancements (ARKAR PYAE PHYO)
 
-**Edge Detection**
+[🌐 Try it now](https://stellarion.app) | [📖 Documentation](./PROJECT_REPORT.md) | [🎬 Presentation](./presentation/index.html)```
 
-- Sobel operator (gradient-based)- ✅ **Parametric Transformations** - Adjustable scaling (0-200%) and rotation (0-360°)## ✨ Key Features   python web_app.py
 
-- Prewitt operator (edge approximation)
 
-- Canny edge detection (multi-stage)- ✅ **Interpolation Methods** - Nearest-neighbor, Bilinear, Bicubic options
+</div>- Modern web browser
 
-- **Side-by-side comparison modal** ✨
-
-- ✅ **Forward & Reverse Image Warping** - Advanced deformation techniques   ```
-
-**Thresholding & Segmentation**
-
-- Otsu's automatic thresholding- ✅ **Radial Distortion Correction** - Lens distortion correction (barrel/pincushion)
-
-- Adaptive thresholding (local)
-
-- Region growing segmentation- ✅ **Image Registration** - Feature-based image alignment using ORB### 🎨 24+ Image Processing Functions   Or simply double-click `START.bat`
-
-
-
-**Color Segmentation**
-
-- RGB segmentation with color picker
-
-- HSV segmentation with tolerance control---- **Student 1 (AUNG MYINT MYAT)**: Histogram Equalization, Contrast Adjustment, Spatial & Frequency Filters
-
-- Shape-based detection (circles, ellipses)
-
-
-
-**Morphological Operations**
-
-- Dilation - Expand regions## 📊 Complete Function List- **Student 2 (SWAN HTET)**: Edge Detection (Sobel, Prewitt, Canny), Segmentation, Morphological Operations2. **Open Browser**:
-
-- Erosion - Shrink regions
-
-- Opening - Remove noise
-
-- Closing - Fill holes
-
-### Student 1: AUNG MYINT MYAT - Image Enhancement (10 Functions)- **Student 3 (ARKAR PYAE PHYO)**: Translation, Scaling, Rotation, Flipping   Navigate to `http://localhost:5000`
-
-### 🔄 Student 3: Geometric Transformations (ARKAR PYAE PHYO)
-
-
-
-**Visual Zoom (Chrome-Style)**
-
-- ➖/➕ buttons for instant zoom| # | Function | Description | Parameters |
-
-- Keyboard shortcuts (Ctrl + +/-)
-
-- Real-time zoom level display (25%-500%)|---|----------|-------------|------------|
-
-- Pan & scroll when zoomed
-
-| 1 | **Histogram Equalization** | Improves contrast by redistributing intensity | None |### 🤖 Advanced Object Detection3. **Follow the Steps**:
-
-**Basic Transformations**
-
-- Translation (4 directions)| 2 | **Histogram Matching** 🆕 | Match to reference image histogram | Reference image |
-
-- Rotation (45°, 90°, 180°, 270°)
-
-- Scaling (50%, 75%, 150%, 200%)| 3 | **Brightness/Contrast** 🆕 | Adjustable brightness & contrast | -100 to +100 each |- **YOLOv11** integration for real-time object detection   - **Step 1**: Choose your source (Webcam or Image)
-
-- All with bilinear interpolation
-
-| 4 | **Gray-Level Transform** 🆕 | Log, Gamma, Negative transforms | Type, Gamma value |
-
-**Advanced Transformations**
-
-- Affine transformation (6-parameter)| 5 | **Mean Filter** | Smoothing using average of neighbors | Kernel size |- Adjustable confidence threshold (0.1 - 0.9)   - **Step 2**: Select and apply filters in real-time
-
-- Perspective transformation (8-parameter)
-
-- Shear transformation (X/Y axis)| 6 | **Median Filter** | Salt-and-pepper noise removal | Kernel size |
-
-
-
-**Interpolation Methods**| 7 | **Laplacian Filter** | Edge enhancement and sharpening | Alpha value |- Detection works on **filtered images** (not just original)   - **Step 3**: Adjust confidence threshold and toggle detection
-
-- Nearest neighbor (fast, blocky)
-
-- Bilinear (smooth, moderate)| 8 | **High-Pass Filter** | Emphasizes edges and details | Strength |
-
-- Bicubic (highest quality)
-
-- **Side-by-side comparison** ✨| 9 | **Low-Pass Filter** | Frequency domain smoothing | Cutoff frequency |- Bounding boxes with class labels and confidence scores
-
-
-
-**Advanced Features**| 10 | **Band-Pass Filter** | Keeps specific frequency range | Cutoff frequency |
-
-- Forward mapping demonstration
-
-- Reverse mapping demonstration## 📋 Features Breakdown
-
-- Radial distortion correction
-
-- Image registration (ORB & SIFT features)### Student 2: SWAN HTET - Segmentation & Edge Detection (14 Functions)
-
-
-
-**Flip Operations**### 🖼️ Enhanced User Experience
-
-- Horizontal flip (mirror)
-
-- Vertical flip| # | Function | Description | Parameters |
-
-- Both axes flip (180° rotation)
-
-|---|----------|-------------|------------|- **Fullscreen Modal**: Click any image to view both original and processed in fullscreen### Step 1: Choose Source
-
-### 🤖 AI Object Detection (YOLO v11)
-
-- Real-time object detection| 1 | **Sobel Edge Detection** | Gradient-based edge detection | Threshold |
-
-- 80+ object classes (COCO dataset)
-
-- Confidence threshold adjustment| 2 | **Prewitt Edge Detection** | Alternative gradient operator | Threshold |- **Side-by-Side Comparison**: Original and processed images displayed together- **Live Webcam**: Real-time video processing from your camera
-
-- Bounding box visualization
-
-- Processing time display| 3 | **Canny Edge Detection** | Multi-stage optimal edge detector | Low/High threshold |
-
-
-
----| 4 | **Edge Comparison** 🆕 | Compare all three edge detectors | Threshold |- **Responsive Layout**: 8-4 column grid (66.67% images, 33.33% filters)- **Upload Image**: Process static image files (JPG, PNG)
-
-
-
-## 👥 Team Members| 5 | **Otsu Thresholding** | Automatic binary segmentation | None |
-
-
-
-| Role | Name | Responsibilities || 6 | **Region Growing** 🆕 | Seed-based region segmentation | Seed point, Threshold |- **Smooth Animations**: Collapsible sections with transition effects
-
-|------|------|-----------------|
-
-| **Student 1** | AUNG MYINT MYAT | Histogram Analysis, Filtering || 7 | **RGB Color Segmentation** 🆕 | Segment by RGB color range | Lower/Upper bounds |
-
-| **Student 2** | SWAN HTET | Edge Detection, Segmentation |
-
-| **Student 3** | ARKAR PYAE PHYO | Geometric Transformations || 8 | **HSV Color Segmentation** 🆕 | Segment by HSV color range | Hue range |- **Accordion Behavior**: One student section open at a time### Step 2: Apply Filters (18 Options)
-
-
-
-**Course:** Advanced Image Processing  | 9 | **Adaptive Thresholding** | Local threshold calculation | Block size, C value |
-
-**Institution:** [Your University Name]  
-
-**Academic Year:** 2024-2025| 10 | **Morphological Dilation** | Expands white regions | Kernel size |- **Hover Effects**: Visual feedback on interactive elements- None, Grayscale, Blur, Sharpen
-
-
-
----| 11 | **Morphological Erosion** | Shrinks white regions | Kernel size |
-
-
-
-## 🛠️ Technology Stack| 12 | **Morphological Opening** | Erosion then dilation | Kernel size |- Sepia, Negative, Edges, Emboss
-
-
-
-### Backend| 13 | **Morphological Closing** | Dilation then erosion | Kernel size |
-
-- **Python 3.8+** - Core language
-
-- **Flask 2.3+** - Web framework| 14 | **Shape-based Segmentation** 🆕 | Detect and classify shapes | Min area |### 🔒 Production-Ready Features- Cartoon, Sketch, HDR, Vintage
-
-- **OpenCV 4.8+** - Computer vision
-
-- **NumPy** - Numerical computations
-
-- **Pillow** - Image processing
-
-- **Ultralytics YOLO v11** - Object detection### Student 3: ARKAR PYAE PHYO - Geometric Transformations (12 Functions)- **Rate Limiting**: Smart endpoint-specific limits (20 uploads/min, 60 filter changes/min)- Cool, Warm, Bright, Contrast
-
-
-
-### Frontend
-
-- **HTML5** - Structure
-
-- **Tailwind CSS 3.3+** - Modern styling| # | Function | Description | Parameters |- **SSL/HTTPS**: Let's Encrypt certificate with auto-renewal- Pencil, Watercolor
-
-- **JavaScript (ES6+)** - Interactivity
-
-- **Tabler Icons** - Professional icons|---|----------|-------------|------------|
-
-
-
-### Deployment| 1 | **Translate** | Shift image position | TX, TY pixels |- **PM2 Process Manager**: Zero-downtime deployments and auto-restart
-
-- **DigitalOcean Droplet** - Cloud hosting
-
-- **PM2** - Process manager| 2 | **Scale** 🆕 | Resize with interpolation | 0-200%, Interpolation type |
-
-- **Nginx** - Reverse proxy
-
-- **SSL/TLS** - HTTPS encryption| 3 | **Rotate** 🆕 | Rotate with interpolation | 0-360°, Interpolation type |- **Apache Reverse Proxy**: Port 80/443 → 5000 with caching### Step 3: Object Detection
-
-
-
----| 4 | **Interpolate Resize** 🆕 | Resize with method selection | Scale, Method |
-
-
-
-## 📦 Installation| 5 | **Forward Warping** 🆕 | Apply wave distortion | Strength |- **Error Handling**: Graceful fallbacks and user-friendly error messages- **Adjustable Threshold**: Slide from 0.1 (less strict) to 0.9 (more strict)
-
-
-
-### Quick Start| 6 | **Reverse Warping** 🆕 | Inverse wave distortion | Strength |
-
-
-
-```bash| 7 | **Radial Distortion** 🆕 | Correct lens distortion | K1, K2 coefficients |- **Toggle Detection**: Start/Stop detection multiple times
-
-# Clone repository
-
-git clone https://github.com/yourusername/ImageProcessing.git| 8 | **Image Registration** 🆕 | Align to reference image | Reference image |
-
-cd ImageProcessing
-
-| 9 | **Flip Horizontal** | Mirror left-right | None |---- **Real-time Stats**: View FPS and detected objects count
-
-# Install dependencies
-
-pip install -r requirements.txt| 10 | **Flip Vertical** | Mirror top-bottom | None |
-
-
-
-# Run application| 11 | **Flip Both** | 180° rotation | None |- **YOLOv11 Powered**: State-of-the-art AI object detection
-
-python web_app_academic.py
-
-```
-
-
-
-Access at: `http://localhost:5000`---## 🚀 Quick Start
-
-
-
-### Detailed Setup
-
-
-
-**1. Prerequisites**## 🚀 Quick Start## 🎨 Design Features
-
-```bash
-
-Python 3.8+
-
-pip package manager
-
-```### Prerequisites### Prerequisites
-
-
-
-**2. Install Python Packages**- Python 3.8+
-
-```bash
-
-pip install flask opencv-python numpy pillow ultralytics- pip3 package manager- Python 3.8+- **Manrope Font**: Professional typography with weights 300-800
-
-```
-
-- Modern web browser
 
 **3. Verify YOLO Model**
 

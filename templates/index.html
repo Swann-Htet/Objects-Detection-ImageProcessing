@@ -22,7 +22,7 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
         .main-container {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
@@ -30,6 +30,14 @@
             flex: 1;
             overflow-y: auto;
             overflow-x: hidden;
+        }
+        @media (max-width: 1024px) {
+            html, body {
+                overflow: auto;
+            }
+            .main-container {
+                height: auto;
+            }
         }
         .video-container {
             position: relative;
@@ -97,12 +105,12 @@
 <body>
     <div class="main-container">
         <!-- Header -->
-        <div class="text-center text-white p-4 bg-white/10 backdrop-blur-lg shadow-lg">
-            <h1 class="text-3xl font-extrabold flex items-center justify-center gap-3">
-                <i class="ti ti-target"></i>
+        <div class="text-center text-white p-3 sm:p-4 bg-white/10 backdrop-blur-lg shadow-lg">
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold flex items-center justify-center gap-2 sm:gap-3">
+                <i class="ti ti-target text-xl sm:text-3xl"></i>
                 AI Vision Studio
             </h1>
-            <p class="text-sm mt-1">Spatial Domain Image Processing & Object Detection</p>
+            <p class="text-xs sm:text-sm mt-1">Spatial Domain Image Processing & Object Detection</p>
         </div>
 
         <!-- Upload Section (Initially Shown) -->
@@ -123,27 +131,28 @@
         </div>
 
         <!-- Main Interface (Hidden Initially) -->
-        <div id="mainInterface" class="hidden content-area px-4 py-3">
-            <div class="grid grid-cols-12 gap-3 h-full">
+        <div id="mainInterface" class="hidden content-area px-2 sm:px-4 py-2 sm:py-3">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-3 h-full">
                 <!-- LEFT: Image Display -->
-                <div class="col-span-9 bg-white rounded-xl shadow-2xl p-3 flex flex-col" style="height: calc(100vh - 80px);">
+                <div class="lg:col-span-9 bg-white rounded-xl shadow-2xl p-2 sm:p-3 flex flex-col order-1 lg:order-1" style="min-height: 300px; height: auto;">
                     <div class="flex justify-between items-center mb-2">
-                        <h2 class="text-base font-bold text-gray-800 flex items-center gap-2">
+                        <h2 class="text-sm sm:text-base font-bold text-gray-800 flex items-center gap-2">
                             <i class="ti ti-photo"></i>
                             Image Preview
                         </h2>
-                        <button onclick="resetApp()" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-2 text-sm">
+                        <button onclick="resetApp()" class="text-purple-600 hover:text-purple-800 font-semibold flex items-center gap-2 text-xs sm:text-sm">
                             <i class="ti ti-upload"></i>
-                            Upload New
+                            <span class="hidden sm:inline">Upload New</span>
+                            <span class="sm:hidden">New</span>
                         </button>
                     </div>
-                    <div class="video-container flex-1 mb-2" style="max-height: calc(100vh - 200px);">
+                    <div class="video-container flex-1 mb-2" style="min-height: 250px; max-height: 500px;">
                         <img id="videoStream" src="{{ url_for('video_feed') }}" alt="Processed Image">
                     </div>
                     
                     <!-- Object Detection Stats -->
                     <div class="bg-gradient-to-r from-green-500 to-green-700 text-white p-2 rounded-xl text-center">
-                        <div class="text-xl font-bold flex items-center justify-center gap-2">
+                        <div class="text-lg sm:text-xl font-bold flex items-center justify-center gap-2">
                             <i class="ti ti-radar-2"></i>
                             <span id="objects">0</span>
                         </div>
@@ -152,19 +161,20 @@
                 </div>
 
                 <!-- RIGHT: Tools Panel -->
-                <div class="col-span-3 tools-panel" style="height: calc(100vh - 80px);">
+                <div class="lg:col-span-3 tools-panel order-2 lg:order-2" style="max-height: 600px; overflow-y: auto;">
                     <!-- Student 1: AUNG MYINT MYAT -->
                     <div class="bg-white rounded-xl shadow-lg overflow-hidden flex-shrink-0">
-                        <button onclick="toggleSection('student1')" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white p-3.5 text-left font-bold flex justify-between items-center text-base hover:from-blue-600 hover:to-blue-700 transition-all">
+                        <button onclick="toggleSection('student1')" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white p-2.5 sm:p-3.5 text-left font-bold flex justify-between items-center text-sm sm:text-base hover:from-blue-600 hover:to-blue-700 transition-all">
                             <span class="flex items-center gap-2">
-                                <i class="ti ti-user text-lg"></i>
-                                AUNG MYINT MYAT
+                                <i class="ti ti-user text-base sm:text-lg"></i>
+                                <span class="hidden sm:inline">AUNG MYINT MYAT</span>
+                                <span class="sm:hidden">AUNG M.M.</span>
                             </span>
-                            <i id="arrow1" class="ti ti-chevron-right text-lg"></i>
+                            <i id="arrow1" class="ti ti-chevron-right text-base sm:text-lg"></i>
                         </button>
-                        <div class="bg-blue-50 px-4 py-2.5 border-b border-blue-100">
-                            <p class="text-sm text-gray-800 font-bold flex items-center gap-2">
-                                <i class="ti ti-adjustments text-base"></i>
+                        <div class="bg-blue-50 px-3 sm:px-4 py-2 sm:py-2.5 border-b border-blue-100">
+                            <p class="text-xs sm:text-sm text-gray-800 font-bold flex items-center gap-2">
+                                <i class="ti ti-adjustments text-sm sm:text-base"></i>
                                 Enhancement Filters
                             </p>
                         </div>
@@ -215,16 +225,16 @@
 
                     <!-- Student 2: SWAN HTET -->
                     <div class="bg-white rounded-xl shadow-lg overflow-hidden flex-shrink-0">
-                        <button onclick="toggleSection('student2')" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white p-3.5 text-left font-bold flex justify-between items-center text-base hover:from-green-600 hover:to-green-700 transition-all">
+                        <button onclick="toggleSection('student2')" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white p-2.5 sm:p-3.5 text-left font-bold flex justify-between items-center text-sm sm:text-base hover:from-green-600 hover:to-green-700 transition-all">
                             <span class="flex items-center gap-2">
-                                <i class="ti ti-user text-lg"></i>
+                                <i class="ti ti-user text-base sm:text-lg"></i>
                                 SWAN HTET
                             </span>
-                            <i id="arrow2" class="ti ti-chevron-right text-lg"></i>
+                            <i id="arrow2" class="ti ti-chevron-right text-base sm:text-lg"></i>
                         </button>
-                        <div class="bg-green-50 px-4 py-2.5 border-b border-green-100">
-                            <p class="text-sm text-gray-800 font-bold flex items-center gap-2">
-                                <i class="ti ti-slice text-base"></i>
+                        <div class="bg-green-50 px-3 sm:px-4 py-2 sm:py-2.5 border-b border-green-100">
+                            <p class="text-xs sm:text-sm text-gray-800 font-bold flex items-center gap-2">
+                                <i class="ti ti-slice text-sm sm:text-base"></i>
                                 Segmentation Filters
                             </p>
                         </div>
@@ -263,16 +273,17 @@
 
                     <!-- Student 3: ARKAR PYAE PHYO -->
                     <div class="bg-white rounded-xl shadow-lg overflow-hidden flex-shrink-0">
-                        <button onclick="toggleSection('student3')" class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white p-3.5 text-left font-bold flex justify-between items-center text-base hover:from-purple-600 hover:to-purple-700 transition-all">
+                        <button onclick="toggleSection('student3')" class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white p-2.5 sm:p-3.5 text-left font-bold flex justify-between items-center text-sm sm:text-base hover:from-purple-600 hover:to-purple-700 transition-all">
                             <span class="flex items-center gap-2">
-                                <i class="ti ti-user text-lg"></i>
-                                ARKAR PYAE PHYO
+                                <i class="ti ti-user text-base sm:text-lg"></i>
+                                <span class="hidden sm:inline">ARKAR PYAE PHYO</span>
+                                <span class="sm:hidden">ARKAR P.P.</span>
                             </span>
-                            <i id="arrow3" class="ti ti-chevron-right text-lg"></i>
+                            <i id="arrow3" class="ti ti-chevron-right text-base sm:text-lg"></i>
                         </button>
-                        <div class="bg-purple-50 px-4 py-2.5 border-b border-purple-100">
-                            <p class="text-sm text-gray-800 font-bold flex items-center gap-2">
-                                <i class="ti ti-transform text-base"></i>
+                        <div class="bg-purple-50 px-3 sm:px-4 py-2 sm:py-2.5 border-b border-purple-100">
+                            <p class="text-xs sm:text-sm text-gray-800 font-bold flex items-center gap-2">
+                                <i class="ti ti-transform text-sm sm:text-base"></i>
                                 Transformation Filters
                             </p>
                         </div>
